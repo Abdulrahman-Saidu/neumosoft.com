@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Activity, Banknote, Boxes, Database, GitBranch, Server } from "lucide-react";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Reveal } from "@/components/site/Reveal";
+import solutionsHero from "@/assets/solutions-hero.jpg";
+import solutionsArch from "@/assets/solutions-arch.jpg";
 
 export const Route = createFileRoute("/solutions")({
   head: () => ({
@@ -72,16 +74,32 @@ function SolutionsPage() {
 
   return (
     <PageTransition>
-      <section className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-24">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Solutions</p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-display sm:text-6xl md:text-7xl">
-            One ecosystem. Three vectors of work.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            We ship product surfaces, the data backbone behind them, and the automation that keeps the whole system honest.
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <img
+            src={solutionsHero}
+            alt=""
+            width={1920}
+            height={1280}
+            className="h-full w-full object-cover opacity-[0.45]"
+            style={{ filter: "saturate(0.9)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(180deg, var(--background) 0%, transparent 35%, transparent 55%, var(--background) 100%)" }}
+          />
+        </div>
+        <div className="mx-auto max-w-7xl px-5 pt-24 pb-16 sm:px-8 sm:pt-32">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Solutions</p>
+            <h1 className="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-display sm:text-6xl md:text-7xl">
+              One ecosystem. Three vectors of work.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+              We ship product surfaces, the data backbone behind them, and the automation that keeps the whole system honest.
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* Tabs */}
