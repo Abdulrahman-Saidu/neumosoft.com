@@ -137,6 +137,10 @@
 
   --shadow-elegant: 0 30px 80px -20px oklch(0.20 0.05 255 / 0.20);
   --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.8) inset, 0 20px 50px -30px oklch(0.20 0.05 255 / 0.25);
+
+  --glass-bg: oklch(1 0 0 / 0.6);
+  --glass-strong-bg: oklch(1 0 0 / 0.75);
+  --card-surface-bg: linear-gradient(180deg, oklch(1 0 0 / 0.85), oklch(0.97 0.008 250 / 0.75));
 }
 
 
