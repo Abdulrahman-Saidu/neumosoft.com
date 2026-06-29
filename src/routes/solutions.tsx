@@ -163,17 +163,40 @@ function SolutionsPage() {
         </AnimatePresence>
       </section>
 
+      {/* Architecture band with imagery */}
+      <section className="relative overflow-hidden border-y hairline">
+        <div className="mx-auto grid max-w-7xl items-stretch md:grid-cols-2">
+          <div className="relative min-h-[320px]">
+            <img
+              src={solutionsArch}
+              alt=""
+              loading="lazy"
+              width={1600}
+              height={900}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0"
+              style={{ background: "linear-gradient(90deg, transparent 30%, var(--background))" }}
+            />
+          </div>
+          <div className="px-5 py-20 sm:px-12 md:py-24">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Reference architecture</p>
+            <h2 className="mt-4 max-w-md text-4xl font-bold tracking-tight text-display sm:text-5xl">
+              How data moves through a Neumosoft system.
+            </h2>
+            <p className="mt-5 max-w-md text-muted-foreground">
+              Edge to API to durable workflows to storage, with observability woven through every hop.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Architecture diagram */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Reference architecture</p>
-          <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-display sm:text-5xl">
-            How data moves through a Neumosoft system.
-          </h2>
-        </Reveal>
-
         <Reveal delay={0.1}>
-          <div className="mt-12 card-surface p-8 md:p-12">
+          <div className="card-surface p-8 md:p-12">
             <div className="grid gap-4 md:grid-cols-5 items-stretch">
               {ARCH.map((node, i) => (
                 <div key={node.label} className="relative">
