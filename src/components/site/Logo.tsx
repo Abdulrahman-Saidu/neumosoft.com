@@ -1,28 +1,33 @@
+import logoAsset from "@/assets/neumosoft-logo.png.asset.json";
+
 export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
+  // Crop just the mark from the wordmark image (left ~23% of the source).
   return (
-    <div className={`${className} relative grid grid-cols-2 grid-rows-2 gap-[10%]`}>
-      <span className="rounded-[22%]" style={{ background: "var(--cyan-glow)" }} />
-      <span className="rounded-[22%]" style={{ background: "var(--blue-glow)" }} />
-      <span className="rounded-[22%]" style={{ background: "var(--purple-glow)" }} />
-      <span className="rounded-[22%]" style={{ background: "var(--pink-glow)" }} />
-    </div>
+    <div
+      className={className}
+      role="img"
+      aria-label="Neumosoft mark"
+      style={{
+        backgroundImage: `url(${logoAsset.url})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "auto 100%",
+        backgroundPosition: "left center",
+        aspectRatio: "1 / 1",
+      }}
+    />
   );
 }
 
 export function Logo({ withTagline = false }: { withTagline?: boolean }) {
+  // Use the full wordmark PNG so the brand reads exactly as supplied.
   return (
-    <div className="flex items-center gap-2.5">
-      <LogoMark className="h-7 w-7" />
-      <div className="flex flex-col leading-none">
-        <span className="text-[17px] font-semibold tracking-tight text-foreground">
-          Neumosoft
-        </span>
-        {withTagline && (
-          <span className="mt-0.5 text-[10px] tracking-wide text-muted-foreground">
-            Let&apos;s build the future…
-          </span>
-        )}
-      </div>
+    <div className="flex items-center">
+      <img
+        src={logoAsset.url}
+        alt="Neumosoft"
+        className={withTagline ? "h-10 w-auto sm:h-12" : "h-7 w-auto sm:h-8"}
+        draggable={false}
+      />
     </div>
   );
 }
