@@ -203,6 +203,7 @@ function ContactPage() {
             </button>
           </div>
         )}
+        </div>
       </section>
     </PageTransition>
   );
