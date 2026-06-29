@@ -115,6 +115,37 @@ function CompanyPage() {
         </div>
       </section>
 
+      {/* Studio image band */}
+      <section className="relative">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl border hairline">
+              <img
+                src={companyTeam}
+                alt="Neumosoft team reviewing wireframes on a lightboard"
+                loading="lazy"
+                width={1600}
+                height={1200}
+                className="h-full w-full object-cover"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{ background: "linear-gradient(180deg, transparent 50%, oklch(0 0 0 / 0.65))" }}
+              />
+              <div className="absolute inset-x-0 bottom-0 p-8 md:p-12">
+                <p className="max-w-xl text-lg font-medium text-white md:text-2xl">
+                  "We measure success by what the system does the morning after launch, not the night of it."
+                </p>
+                <p className="mt-3 text-xs font-mono uppercase tracking-[0.2em] text-white/60">
+                  Internal handbook · v3
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Philosophy */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <Reveal>
