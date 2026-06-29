@@ -60,14 +60,23 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             to="/contact"
-            className="group relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground transition-all"
+            className="group relative hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground transition-all"
             style={{ background: "var(--gradient-brand)" }}
           >
             <span className="relative z-10">Start a project</span>
           </Link>
+
+          <button
+            aria-label="Menu"
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-9 w-9 place-items-center rounded-full hairline border md:hidden"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
 
         <button
