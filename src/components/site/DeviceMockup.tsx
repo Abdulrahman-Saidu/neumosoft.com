@@ -12,14 +12,13 @@ export function DeviceMockup() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-10 -bottom-12 h-40 rounded-[50%] blur-3xl"
-        style={{ background: "radial-gradient(closest-side, oklch(0.68 0.20 245 / 0.45), transparent 70%)" }}
+        style={{ background: "radial-gradient(closest-side, oklch(0 0 0 / 0.5), transparent 70%)" }}
       />
       <svg viewBox="0 0 900 540" className="relative w-full" role="img" aria-label="Devices">
         <defs>
           <linearGradient id="stroke" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="oklch(0.86 0.16 200)" />
-            <stop offset="50%" stopColor="oklch(0.68 0.20 245)" />
-            <stop offset="100%" stopColor="oklch(0.70 0.30 340)" />
+            <stop offset="0%" stopColor="var(--foreground)" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="var(--foreground)" stopOpacity="0.55" />
           </linearGradient>
           <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="4" result="b" />
