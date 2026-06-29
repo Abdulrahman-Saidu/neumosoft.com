@@ -99,7 +99,7 @@ function SolutionsPage() {
                   style={{ background: "var(--gradient-brand)" }} />
               )}
               <span className={active === t.id ? "text-primary-foreground" : "text-muted-foreground"}>
-                <t.label />
+                {t.label}
               </span>
             </button>
           ))}
