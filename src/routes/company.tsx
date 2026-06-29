@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Reveal } from "@/components/site/Reveal";
 import { motion } from "framer-motion";
+import companyHero from "@/assets/company-hero.jpg";
+import companyTeam from "@/assets/company-team.jpg";
 
 export const Route = createFileRoute("/company")({
   head: () => ({
@@ -33,16 +35,31 @@ const TEAM = [
 function CompanyPage() {
   return (
     <PageTransition>
-      <section className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-24">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Company</p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-display sm:text-6xl md:text-7xl">
-            An engineering studio,<br />not an agency.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            We pick a small number of engagements, staff them with senior people, and stay long enough to see decisions play out in production.
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <img
+            src={companyHero}
+            alt=""
+            width={1920}
+            height={1280}
+            className="h-full w-full object-cover opacity-[0.45]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(180deg, var(--background) 0%, transparent 30%, transparent 55%, var(--background) 100%)" }}
+          />
+        </div>
+        <div className="mx-auto max-w-7xl px-5 pt-24 pb-16 sm:px-8 sm:pt-32">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Company</p>
+            <h1 className="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-display sm:text-6xl md:text-7xl">
+              An engineering studio,<br />not an agency.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+              We pick a small number of engagements, staff them with senior people, and stay long enough to see decisions play out in production.
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* Timeline */}
