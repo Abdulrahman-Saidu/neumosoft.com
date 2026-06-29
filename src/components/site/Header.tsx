@@ -7,9 +7,9 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/solutions", label: "Solutions" },
   { to: "/company", label: "Company" },
-  { to: "/contact", label: "Planner" },
+  { to: "/solutions", label: "What We Do" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function Header() {
