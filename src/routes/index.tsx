@@ -49,7 +49,7 @@ function Home() {
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.05, ease: [0.22, 1, 0.36seller, 1] as never }}
+            transition={{ duration: 0.9, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 text-center text-[14vw] font-extrabold leading-[0.92] tracking-[-0.045em] text-display sm:text-7xl md:text-[112px]"
             style={{ fontFeatureSettings: "'ss01'" }}
           >
