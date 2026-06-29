@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { PageTransition } from "@/components/site/PageTransition";
+import contactHero from "@/assets/contact-hero.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -98,14 +99,28 @@ function ContactPage() {
 
   return (
     <PageTransition>
-      <section className="mx-auto max-w-5xl px-5 pt-16 pb-24 sm:px-8 sm:pt-24">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Project planner</p>
-        <h1 className="mt-4 max-w-3xl text-5xl font-bold tracking-tight text-display sm:text-6xl">
-          Scope your engagement.
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          Five short questions. We reply within one working day with a written scope and an indicative team plan.
-        </p>
+      <section className="relative">
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] overflow-hidden">
+          <img
+            src={contactHero}
+            alt=""
+            width={1600}
+            height={1280}
+            className="h-full w-full object-cover opacity-[0.42]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(180deg, var(--background) 0%, transparent 35%, var(--background) 100%)" }}
+          />
+        </div>
+        <div className="mx-auto max-w-5xl px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Project planner</p>
+          <h1 className="mt-4 max-w-3xl text-5xl font-bold tracking-tight text-display sm:text-6xl">
+            Scope your engagement.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+            Five short questions. We reply within one working day with a written scope and an indicative team plan.
+          </p>
 
         {/* Progress */}
         <div className="mt-12 flex items-center gap-4">
