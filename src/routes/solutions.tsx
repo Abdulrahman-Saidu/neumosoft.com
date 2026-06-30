@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Activity, Banknote, Boxes, Database, GitBranch, Server } from "lucide-react";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Reveal } from "@/components/site/Reveal";
+import { GlobalReachMap } from "@/components/site/GlobalReachMap";
 import solutionsHero from "@/assets/solutions-hero.jpg";
 import solutionsArch from "@/assets/solutions-arch.jpg";
 
@@ -217,6 +218,12 @@ function SolutionsPage() {
               {METRICS.map((m) => <MetricLarge key={m.label} {...m} />)}
             </div>
           </div>
+        </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+        <Reveal>
+          <GlobalReachMap />
         </Reveal>
       </section>
     </PageTransition>
