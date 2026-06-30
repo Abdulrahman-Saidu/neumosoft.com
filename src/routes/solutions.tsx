@@ -220,6 +220,12 @@ function SolutionsPage() {
           </div>
         </Reveal>
       </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+        <Reveal>
+          <GlobalReachMap />
+        </Reveal>
+      </section>
     </PageTransition>
   );
 }
