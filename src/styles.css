@@ -42,7 +42,7 @@
 
   --font-display: "Inter", "SF Pro Display", system-ui, sans-serif;
   --font-sans: "Inter", "SF Pro Text", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Inter", "SF Pro Text", system-ui, sans-serif;
 }
 
 /* ============================================================
