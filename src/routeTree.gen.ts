@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as InternshipRouteImport } from './routes/internship'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -25,6 +26,11 @@ const TeamRoute = TeamRouteImport.update({
 const SolutionsRoute = SolutionsRouteImport.update({
   id: '/solutions',
   path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/internship': typeof InternshipRoute
   '/news': typeof NewsRoute
+  '/products': typeof ProductsRoute
   '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/internship': typeof InternshipRoute
   '/news': typeof NewsRoute
+  '/products': typeof ProductsRoute
   '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/internship': typeof InternshipRoute
   '/news': typeof NewsRoute
+  '/products': typeof ProductsRoute
   '/solutions': typeof SolutionsRoute
   '/team': typeof TeamRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/internship'
     | '/news'
+    | '/products'
     | '/solutions'
     | '/team'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/internship'
     | '/news'
+    | '/products'
     | '/solutions'
     | '/team'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/internship'
     | '/news'
+    | '/products'
     | '/solutions'
     | '/team'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   InternshipRoute: typeof InternshipRoute
   NewsRoute: typeof NewsRoute
+  ProductsRoute: typeof ProductsRoute
   SolutionsRoute: typeof SolutionsRoute
   TeamRoute: typeof TeamRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/solutions'
       fullPath: '/solutions'
       preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   InternshipRoute: InternshipRoute,
   NewsRoute: NewsRoute,
+  ProductsRoute: ProductsRoute,
   SolutionsRoute: SolutionsRoute,
   TeamRoute: TeamRoute,
 }
