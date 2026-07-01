@@ -25,16 +25,17 @@ export function Footer() {
           </div>
         </div>
         <FooterCol title="Company" items={[["About", "/company"], ["Team", "/team"], ["Internship", "/internship"]]} />
-        <FooterCol title="Work" items={[["Solutions", "/solutions"], ["Project planner", "/contact"]]} />
+        <FooterCol title="Products" items={[["All Products", "/products"], ["Solutions", "/solutions"]]} />
         <FooterCol title="Resources" items={[["News & Events", "/news"]]} />
         <FooterCol title="Contact" items={[["hello@neumosoft.com", "/contact"], ["Start a project", "/contact"]]} />
       </div>
       <div className="border-t hairline">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-8">
           <span>© {new Date().getFullYear()} Neumosoft. All rights reserved.</span>
-          <span>Lagos · Remote · Worldwide</span>
+          <span>Hafsat Plaza 4 · Constitution Rd, Kaduna, Nigeria</span>
         </div>
       </div>
+
     </footer>
   );
 }

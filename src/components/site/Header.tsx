@@ -19,7 +19,13 @@ const NAV: NavItem[] = [
       { to: "/internship", label: "Internship", desc: "Six-month residency for emerging engineers." },
     ],
   },
-  { to: "/solutions", label: "What We Do" },
+  {
+    label: "Products",
+    children: [
+      { to: "/products", label: "All Products", desc: "Fintech, utility and enterprise platforms." },
+      { to: "/solutions", label: "What We Do", desc: "The studio, ventures, and platform services." },
+    ],
+  },
   {
     label: "Resources",
     children: [
@@ -51,10 +57,10 @@ export function Header() {
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       className="glass-strong fixed inset-x-0 top-0 z-50"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="flex items-center"><Logo /></Link>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+        <Link to="/" className="flex items-center min-w-0 shrink-0"><Logo /></Link>
 
-        <nav className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHovered(null)}>
+        <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)}>
           {NAV.map((item) => {
             if ("to" in item) {
               const active = pathname === item.to;
@@ -124,11 +130,11 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle />
           <Link
             to="/contact"
-            className="group relative hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground transition-all"
+            className="group relative hidden lg:inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground transition-all"
             style={{ background: "var(--gradient-brand)" }}
           >
             <span className="relative z-10">Start a project</span>
@@ -137,7 +143,7 @@ export function Header() {
           <button
             aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-full hairline border md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full hairline border lg:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -148,7 +154,7 @@ export function Header() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="border-t hairline md:hidden"
+          className="border-t hairline lg:hidden max-h-[70vh] overflow-y-auto"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-3">
             {NAV.map((item) =>
@@ -178,6 +184,13 @@ export function Header() {
                 </div>
               ),
             )}
+            <Link
+              to="/contact"
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-primary-foreground"
+              style={{ background: "var(--gradient-brand)" }}
+            >
+              Start a project
+            </Link>
           </div>
         </motion.div>
       )}

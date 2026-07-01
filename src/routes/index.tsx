@@ -43,25 +43,26 @@ function Home() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Background image */}
+      {/* Background image — richer, more visible */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <img
           src={heroBg}
           alt=""
           width={1920}
           height={1280}
-          className="h-full w-full object-cover opacity-[0.55]"
-          style={{ filter: "saturate(0.6)" }}
+          className="h-full w-full object-cover"
+          style={{ opacity: 0.95 }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, var(--background) 0%, transparent 30%, transparent 55%, var(--background) 100%)",
+              "linear-gradient(180deg, oklch(0 0 0 / 0.35) 0%, oklch(0 0 0 / 0.05) 40%, oklch(0 0 0 / 0.15) 70%, var(--background) 100%)",
           }}
         />
       </div>
-      <div aria-hidden className="absolute inset-0 grid-noise opacity-[0.12]" />
+      <div aria-hidden className="absolute inset-0 grid-noise opacity-[0.08]" />
+
 
       <div className="mx-auto max-w-7xl px-5 pt-28 pb-24 sm:px-8 sm:pt-40 md:pb-32">
         <motion.div

@@ -114,7 +114,7 @@ function ContactPage() {
                 <ul className="mt-5 space-y-4 text-sm">
                   <InfoRow icon={Mail} label="hello@neumosoft.com" href="mailto:hello@neumosoft.com" />
                   <InfoRow icon={Phone} label="+234 (0) 800 NEUMO" href="tel:+2348006386" />
-                  <InfoRow icon={MapPin} label="14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria" />
+                  <InfoRow icon={MapPin} label="Hafsat Plaza 4, Constitution Road, Kaduna, Kaduna State, Nigeria" />
                 </ul>
               </div>
 
@@ -147,33 +147,36 @@ function ContactPage() {
         </div>
       </section>
 
-      {/* Map */}
+      {/* Map — Kaduna, Nigeria */}
       <section className="mx-auto max-w-7xl px-5 pb-28 sm:px-8">
         <Reveal>
           <div className="card-surface overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4">
-              <div>
+            <div className="flex flex-col gap-2 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Studio location</p>
-                <h3 className="mt-1 text-lg font-semibold tracking-tight">Lekki Phase 1 · Lagos, Nigeria</h3>
+                <h3 className="mt-1 truncate text-lg font-semibold tracking-tight">
+                  Hafsat Plaza 4 · Constitution Road, Kaduna
+                </h3>
               </div>
-              <a href="https://www.openstreetmap.org/?mlat=6.4407&mlon=3.4707#map=15/6.4407/3.4707"
+              <a href="https://www.openstreetmap.org/?mlat=10.5222&mlon=7.4383#map=15/10.5222/7.4383"
                 target="_blank" rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/85 hover:text-foreground">
+                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-foreground/85 hover:text-foreground">
                 Open in maps <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
-            <div className="relative h-[420px] w-full overflow-hidden border-t hairline">
+            <div className="relative h-[380px] w-full overflow-hidden border-t hairline sm:h-[460px]">
               <iframe
-                title="Neumosoft studio location"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=3.4507%2C6.4307%2C3.4907%2C6.4507&amp;layer=mapnik&amp;marker=6.4407%2C3.4707"
+                title="Neumosoft Kaduna studio location"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=7.4183%2C10.5022%2C7.4583%2C10.5422&amp;layer=mapnik&amp;marker=10.5222%2C7.4383"
                 className="absolute inset-0 h-full w-full"
-                style={{ filter: "grayscale(1) invert(0.92) hue-rotate(180deg) contrast(0.9)" }}
+                style={{ filter: "grayscale(0.7) contrast(0.95)" }}
                 loading="lazy"
               />
             </div>
           </div>
         </Reveal>
       </section>
+
     </PageTransition>
   );
 }
