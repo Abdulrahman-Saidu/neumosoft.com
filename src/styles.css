@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant graphite (&:is(.graphite *));
+@custom-variant paper (&:is(.paper *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -46,15 +48,14 @@
 }
 
 /* ============================================================
-   Apple-grade professional palette.
-   Monochrome graphite + a single restrained accent (deep blue).
-   No neon. No multi-hue gradients.
+   Apple-grade professional palette — three themes:
+   dark (deep navy)  →  graphite (mid gray)  →  paper (true white)
    ============================================================ */
 
 :root {
   --radius: 0.875rem;
 
-  /* Dark (default) — deep navy graphite */
+  /* Default = dark navy graphite */
   --background: oklch(0.13 0.03 252);
   --foreground: oklch(0.985 0.005 250);
 
@@ -81,22 +82,16 @@
   --input: oklch(1 0 0 / 0.10);
   --ring: oklch(0.62 0.12 250);
 
-  /* Single accent retained under legacy names so other pages stay coherent.
-     All four resolve to the same restrained blue — no color riot. */
   --cyan-glow: oklch(0.72 0.06 250);
   --blue-glow: oklch(0.62 0.12 250);
   --purple-glow: oklch(0.55 0.08 260);
   --pink-glow: oklch(0.70 0.04 260);
 
-  /* Restored brand background — deep navy fading to near-black,
-     with a soft cool glow up top (matches the brand collateral). */
   --gradient-bg: radial-gradient(ellipse 90% 60% at 50% -10%, oklch(0.32 0.10 248 / 0.85), transparent 60%),
                  radial-gradient(ellipse 70% 50% at 100% 100%, oklch(0.22 0.08 250 / 0.55), transparent 60%),
                  linear-gradient(180deg, oklch(0.16 0.06 250), oklch(0.10 0.04 252) 60%, oklch(0.08 0.03 254));
 
-  /* Primary CTA — silvery monochrome, Apple-like */
   --gradient-brand: linear-gradient(180deg, oklch(0.99 0.002 260), oklch(0.90 0.004 260));
-
   --gradient-text: linear-gradient(180deg, oklch(1 0 0), oklch(0.80 0.01 260));
 
   --shadow-elegant: 0 30px 80px -20px oklch(0 0 0 / 0.6);
@@ -115,9 +110,8 @@
   --foreground: oklch(0.985 0.002 260);
 }
 
-.light {
-  /* "Light" mode = warm dark graphite (not white). A second professional
-     dark surface — neutral gray instead of navy. */
+/* ---------- GRAPHITE (mid tone) ---------- */
+.graphite {
   --background: oklch(0.22 0.004 260);
   --foreground: oklch(0.97 0.003 260);
 
@@ -152,18 +146,64 @@
                  linear-gradient(180deg, oklch(0.24 0.005 260), oklch(0.18 0.004 260) 60%, oklch(0.16 0.004 260));
 
   --gradient-brand: linear-gradient(180deg, oklch(0.98 0.002 260), oklch(0.88 0.004 260));
-
   --gradient-text: linear-gradient(180deg, oklch(1 0 0), oklch(0.82 0.006 260));
 
-  --shadow-elegant: 0 30px 80px -20px oklch(0 0 0 / 0.55);
-  --shadow-glow-blue: 0 10px 40px -10px oklch(0 0 0 / 0.45);
-  --shadow-glow-cyan: 0 10px 40px -10px oklch(0 0 0 / 0.45);
-  --shadow-glow-pink: 0 10px 40px -10px oklch(0 0 0 / 0.45);
   --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.06) inset, 0 30px 60px -30px oklch(0 0 0 / 0.65);
 
   --glass-bg: oklch(0.22 0.004 260 / 0.65);
   --glass-strong-bg: oklch(0.20 0.004 260 / 0.8);
   --card-surface-bg: linear-gradient(180deg, oklch(0.30 0.005 260 / 0.7), oklch(0.24 0.004 260 / 0.7));
+}
+
+/* ---------- PAPER (true white) ---------- */
+.paper {
+  --background: oklch(0.99 0.002 260);
+  --foreground: oklch(0.16 0.005 260);
+
+  --surface: oklch(0.97 0.003 260);
+  --surface-elevated: oklch(0.94 0.004 260);
+  --hairline: oklch(0.16 0.005 260 / 0.10);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.005 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.005 260);
+
+  --primary: oklch(0.20 0.005 260);
+  --primary-foreground: oklch(0.99 0.002 260);
+  --secondary: oklch(0.95 0.003 260);
+  --secondary-foreground: oklch(0.20 0.005 260);
+  --muted: oklch(0.95 0.003 260);
+  --muted-foreground: oklch(0.45 0.008 260);
+  --accent: oklch(0.55 0.14 250);
+  --accent-foreground: oklch(0.99 0.002 260);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.99 0.002 260);
+  --border: oklch(0.16 0.005 260 / 0.10);
+  --input: oklch(0.16 0.005 260 / 0.14);
+  --ring: oklch(0.55 0.14 250);
+
+  --cyan-glow: oklch(0.55 0.08 250);
+  --blue-glow: oklch(0.50 0.14 250);
+  --purple-glow: oklch(0.45 0.10 260);
+  --pink-glow: oklch(0.55 0.06 260);
+
+  --gradient-bg: radial-gradient(ellipse 90% 60% at 50% -10%, oklch(0.94 0.02 250 / 0.9), transparent 60%),
+                 radial-gradient(ellipse 70% 50% at 100% 100%, oklch(0.96 0.01 250 / 0.7), transparent 60%),
+                 linear-gradient(180deg, oklch(1 0 0), oklch(0.97 0.003 260) 60%, oklch(0.95 0.003 260));
+
+  --gradient-brand: linear-gradient(180deg, oklch(0.22 0.008 260), oklch(0.12 0.005 260));
+  --gradient-text: linear-gradient(180deg, oklch(0.20 0.005 260), oklch(0.42 0.008 260));
+
+  --shadow-elegant: 0 30px 80px -20px oklch(0.30 0.02 260 / 0.20);
+  --shadow-glow-blue: 0 10px 40px -10px oklch(0.30 0.02 260 / 0.18);
+  --shadow-glow-cyan: 0 10px 40px -10px oklch(0.30 0.02 260 / 0.18);
+  --shadow-glow-pink: 0 10px 40px -10px oklch(0.30 0.02 260 / 0.18);
+  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.9) inset, 0 30px 60px -30px oklch(0.20 0.02 260 / 0.25);
+
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-strong-bg: oklch(1 0 0 / 0.88);
+  --card-surface-bg: linear-gradient(180deg, oklch(1 0 0 / 0.9), oklch(0.97 0.003 260 / 0.9));
 }
 
 
@@ -200,13 +240,8 @@
   color: transparent;
 }
 
-@utility text-brand {
-  color: var(--foreground);
-}
-
-@utility bg-brand {
-  background: var(--gradient-brand);
-}
+@utility text-brand { color: var(--foreground); }
+@utility bg-brand { background: var(--gradient-brand); }
 
 @utility glass {
   background: var(--glass-bg);
@@ -227,20 +262,11 @@
   box-shadow: var(--shadow-card);
 }
 
+@utility glow-cyan { box-shadow: var(--shadow-glow-cyan); }
+@utility glow-blue { box-shadow: var(--shadow-glow-blue); }
+@utility glow-pink { box-shadow: var(--shadow-glow-pink); }
 
-@utility glow-cyan {
-  box-shadow: var(--shadow-glow-cyan);
-}
-@utility glow-blue {
-  box-shadow: var(--shadow-glow-blue);
-}
-@utility glow-pink {
-  box-shadow: var(--shadow-glow-pink);
-}
-
-@utility hairline {
-  border-color: var(--hairline);
-}
+@utility hairline { border-color: var(--hairline); }
 
 @utility grid-noise {
   background-image:

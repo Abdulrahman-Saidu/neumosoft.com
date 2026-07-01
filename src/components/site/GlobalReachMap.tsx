@@ -2,75 +2,71 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
 /**
- * Stylized world map. Equirectangular projection on a 1000x500 viewBox.
- * x = (lon + 180) / 360 * 1000
- * y = (90 - lat) / 180 * 500
+ * Nigeria-focused reach map. Origin: Kaduna. Highlights the northern
+ * corridor plus federal capital and a north-central node.
+ *
+ * Projection: simple equirectangular clipped to Nigeria bbox.
+ *   lon 2.7 → 14.7   (12°)
+ *   lat 4.0 → 14.0   (10°)
  */
 const W = 1000;
-const H = 500;
+const H = 780;
+const LON_MIN = 2.7;
+const LON_MAX = 14.7;
+const LAT_MIN = 4.0;
+const LAT_MAX = 14.0;
 const project = (lat: number, lon: number) => ({
-  x: ((lon + 180) / 360) * W,
-  y: ((90 - lat) / 180) * H,
+  x: ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * W,
+  y: ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * H,
 });
 
-const ORIGIN = { name: "Lagos", country: "Nigeria", lat: 6.5244, lon: 3.3792 };
+const ORIGIN = { name: "Kaduna", region: "HQ · Kaduna State", lat: 10.5222, lon: 7.4383 };
 
-type City = { name: string; country: string; lat: number; lon: number; note: string };
+type City = { name: string; region: string; lat: number; lon: number; note: string };
 const DESTINATIONS: City[] = [
-  { name: "London",     country: "United Kingdom", lat: 51.5074, lon: -0.1278,  note: "EU fintech partnerships · multi-region failover" },
-  { name: "New York",   country: "United States",  lat: 40.7128, lon: -74.0060, note: "Ledger systems · low-latency payment rails" },
-  { name: "São Paulo",  country: "Brazil",         lat: -23.5505, lon: -46.6333, note: "Cross-border remittance corridors" },
-  { name: "Dubai",      country: "UAE",            lat: 25.2048, lon: 55.2708,  note: "Enterprise automation · trade infrastructure" },
-  { name: "Nairobi",    country: "Kenya",          lat: -1.2921, lon: 36.8219,  note: "East-Africa workflow deployments" },
-  { name: "Singapore",  country: "Singapore",      lat: 1.3521,  lon: 103.8198, note: "APAC platform engineering hub" },
-  { name: "Tokyo",      country: "Japan",          lat: 35.6762, lon: 139.6503, note: "Realtime observability stack" },
-  { name: "Sydney",     country: "Australia",      lat: -33.8688, lon: 151.2093, note: "Edge cache · APAC reliability" },
+  { name: "Abuja",      region: "FCT",            lat: 9.0765,  lon: 7.3986, note: "Federal capital · gov & enterprise deployments" },
+  { name: "Kano",       region: "Kano State",     lat: 12.0022, lon: 8.5920, note: "Northern commerce hub · fintech rollouts" },
+  { name: "Katsina",    region: "Katsina State",  lat: 12.9908, lon: 7.6018, note: "Agri-payments · cooperative platforms" },
+  { name: "Sokoto",     region: "Sokoto State",   lat: 13.0059, lon: 5.2476, note: "North-west identity & utility programs" },
+  { name: "Maiduguri",  region: "Borno State",    lat: 11.8311, lon: 13.1510, note: "North-east field operations & resilience" },
+  { name: "Bauchi",     region: "Bauchi State",   lat: 10.3103, lon: 9.8437, note: "Municipal & health-tech systems" },
+  { name: "Jos",        region: "Plateau State",  lat: 9.8965,  lon: 8.8583, note: "Cross-industry SaaS · engineering community" },
+  { name: "Zaria",      region: "Kaduna State",   lat: 11.0855, lon: 7.7199, note: "Academic partnerships · residency talent pool" },
+  { name: "Ilorin",     region: "Kwara State",    lat: 8.4966,  lon: 4.5421, note: "North-central gateway · logistics" },
 ];
 
-/** Curved path from origin to destination — bulges toward the equator-ish midpoint. */
-function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2;
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const dist = Math.hypot(dx, dy);
-  // perpendicular offset, scaled by distance for a graceful curve
-  const nx = -dy / dist;
-  const ny = dx / dist;
-  const lift = Math.min(180, dist * 0.35);
-  const cx = mx + nx * lift;
-  const cy = my + ny * lift - 30; // bias upward for a globe-like feel
-  return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+/** Rough Nigeria outline (approximate polygon of border points). */
+const NIGERIA_OUTLINE: Array<[number, number]> = [
+  [4.30, 3.10], [4.60, 2.75], [6.20, 2.80], [8.00, 2.90], [9.30, 3.55],
+  [11.05, 3.60], [12.30, 4.10], [13.40, 4.10], [13.80, 5.50], [13.35, 6.10],
+  [13.70, 7.80], [13.30, 9.00], [13.65, 10.40], [13.10, 11.50], [12.85, 12.60],
+  [12.30, 13.30], [11.10, 13.75], [10.15, 13.90], [9.55, 13.10], [8.65, 12.60],
+  [7.20, 12.10], [6.75, 11.20], [6.50, 10.20], [5.50, 9.50], [4.55, 8.75],
+  [4.30, 7.80], [4.85, 6.60], [4.35, 5.55], [4.30, 4.20], [4.30, 3.10],
+];
+
+/** Interior dot field for texture (uses a rough bbox and cheap point-in-polygon). */
+function pointInPolygon(px: number, py: number, poly: Array<[number, number]>) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i];
+    const [yj, xj] = poly[j];
+    const intersect =
+      yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
 }
 
-/** Tiny stylized continent dot field — hand-tuned clusters, not a real map. */
-const CONTINENT_DOTS = (() => {
+const INTERIOR_DOTS = (() => {
   const pts: Array<[number, number]> = [];
-  // [latMin, latMax, lonMin, lonMax, step, density]
-  const regions: Array<[number, number, number, number, number]> = [
-    // North America
-    [25, 65, -130, -65, 7],
-    // Central + South America
-    [-55, 15, -82, -35, 7],
-    // Europe
-    [36, 65, -10, 40, 6],
-    // Africa
-    [-35, 35, -18, 50, 6],
-    // Middle East / Central Asia
-    [12, 45, 40, 75, 7],
-    // East + South Asia
-    [5, 50, 75, 140, 7],
-    // SE Asia / Indonesia
-    [-10, 20, 95, 140, 7],
-    // Australia
-    [-40, -12, 112, 154, 7],
-  ];
-  for (const [latA, latB, lonA, lonB, step] of regions) {
-    for (let lat = latA; lat <= latB; lat += step) {
-      for (let lon = lonA; lon <= lonB; lon += step) {
-        // pseudo-random thinning to feel hand-drawn
+  const step = 0.45;
+  for (let lat = LAT_MIN; lat <= LAT_MAX; lat += step) {
+    for (let lon = LON_MIN; lon <= LON_MAX; lon += step) {
+      if (pointInPolygon(lon, lat, NIGERIA_OUTLINE)) {
+        // sprinkle
         const h = Math.abs(Math.sin(lat * 12.9898 + lon * 78.233) * 43758.5453) % 1;
-        if (h < 0.55) {
+        if (h < 0.75) {
           const { x, y } = project(lat, lon);
           pts.push([x, y]);
         }
@@ -79,6 +75,31 @@ const CONTINENT_DOTS = (() => {
   }
   return pts;
 })();
+
+const OUTLINE_PATH = (() => {
+  const first = project(NIGERIA_OUTLINE[0][0], NIGERIA_OUTLINE[0][1]);
+  let d = `M ${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
+  for (let i = 1; i < NIGERIA_OUTLINE.length; i++) {
+    const p = project(NIGERIA_OUTLINE[i][0], NIGERIA_OUTLINE[i][1]);
+    d += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+  }
+  return d + " Z";
+})();
+
+/** Curved arc from origin to destination. */
+function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist;
+  const ny = dx / dist;
+  const lift = Math.min(200, dist * 0.4);
+  const cx = mx + nx * lift;
+  const cy = my + ny * lift - 20;
+  return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+}
 
 export function GlobalReachMap() {
   const origin = useMemo(() => project(ORIGIN.lat, ORIGIN.lon), []);
@@ -94,14 +115,14 @@ export function GlobalReachMap() {
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Global reach · Origin Lagos
+            Reach · Origin Kaduna, Nigeria
           </p>
           <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            From West Africa to the rest of the world.
+            Built in Kaduna. Deployed across the North.
           </h3>
         </div>
         <p className="text-xs text-muted-foreground sm:text-right">
-          Tap a city to inspect the corridor.
+          Tap a state capital to inspect the corridor.
         </p>
       </div>
 
@@ -110,7 +131,7 @@ export function GlobalReachMap() {
           viewBox={`0 0 ${W} ${H}`}
           className="block h-auto w-full"
           role="img"
-          aria-label="World map showing Neumosoft delivery corridors from Lagos"
+          aria-label="Map of Nigeria showing Neumosoft delivery corridors from Kaduna"
         >
           <defs>
             <radialGradient id="originGlow" cx="50%" cy="50%" r="50%">
@@ -122,45 +143,61 @@ export function GlobalReachMap() {
               <stop offset="20%" stopColor="var(--blue-glow)" stopOpacity="0.9" />
               <stop offset="100%" stopColor="var(--cyan-glow)" stopOpacity="0.9" />
             </linearGradient>
+            <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--blue-glow)" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="var(--blue-glow)" stopOpacity="0.02" />
+            </linearGradient>
           </defs>
 
-          {/* faint lat/long grid */}
-          <g stroke="var(--hairline)" strokeWidth="0.5" opacity="0.55">
-            {Array.from({ length: 7 }).map((_, i) => (
-              <line key={`h${i}`} x1="0" y1={(i + 1) * (H / 8)} x2={W} y2={(i + 1) * (H / 8)} />
-            ))}
-            {Array.from({ length: 11 }).map((_, i) => (
-              <line key={`v${i}`} x1={(i + 1) * (W / 12)} y1="0" x2={(i + 1) * (W / 12)} y2={H} />
+          {/* Nigeria filled outline */}
+          <path
+            d={OUTLINE_PATH}
+            fill="url(#landGrad)"
+            stroke="var(--blue-glow)"
+            strokeOpacity="0.5"
+            strokeWidth="1.2"
+          />
+
+          {/* Interior dot texture */}
+          <g fill="currentColor" className="text-foreground" opacity="0.28">
+            {INTERIOR_DOTS.map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r={1.2} />
             ))}
           </g>
 
-          {/* continents as dot fields */}
-          <g fill="currentColor" className="text-foreground" opacity="0.35">
-            {CONTINENT_DOTS.map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r={1.1} />
-            ))}
-          </g>
+          {/* Faint "Northern Nigeria" band callout */}
+          <line
+            x1="0" y1={project(10, 0).y} x2={W} y2={project(10, 0).y}
+            stroke="var(--hairline)" strokeDasharray="4 6" opacity="0.6"
+          />
+          <text
+            x={W - 12} y={project(10, 0).y - 8}
+            fontSize="11" fontFamily="var(--font-mono)"
+            textAnchor="end"
+            fill="currentColor" className="text-muted-foreground"
+            opacity="0.9"
+          >
+            NORTHERN NIGERIA CORRIDOR
+          </text>
 
-          {/* arcs */}
+          {/* Arcs */}
           <g fill="none" strokeLinecap="round">
             {dests.map((d, i) => {
               const path = arcPath(origin, d.pt);
               const isActive = active === i;
               return (
                 <g key={d.name}>
-                  {/* base arc */}
-                  <path d={path} stroke="var(--hairline)" strokeWidth={isActive ? 1.4 : 0.8} />
-                  {/* animated highlight */}
+                  <path d={path} stroke="var(--hairline)" strokeWidth={isActive ? 1.6 : 0.9} />
                   <motion.path
                     d={path}
                     stroke="url(#arcGrad)"
-                    strokeWidth={isActive ? 2 : 1.2}
+                    strokeWidth={isActive ? 2.2 : 1.3}
                     initial={{ pathLength: 0, opacity: 0 }}
-                    whileInView={{ pathLength: 1, opacity: isActive ? 1 : 0.55 }}
+                    whileInView={{ pathLength: 1, opacity: isActive ? 1 : 0.6 }}
                     viewport={{ once: true, margin: "-80px" }}
                     transition={{
-                      duration: 1.8,
-                      delay: 0.15 + i * 0.12,
+                      duration: 1.6,
+                      delay: 0.15 + i * 0.1,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   />
@@ -169,33 +206,38 @@ export function GlobalReachMap() {
             })}
           </g>
 
-          {/* origin */}
+          {/* Origin — Kaduna */}
           <g>
-            <circle cx={origin.x} cy={origin.y} r="36" fill="url(#originGlow)" />
+            <circle cx={origin.x} cy={origin.y} r="50" fill="url(#originGlow)" />
             <motion.circle
-              cx={origin.x}
-              cy={origin.y}
-              r="6"
+              cx={origin.x} cy={origin.y} r="8"
               fill="var(--blue-glow)"
-              animate={{ r: [6, 11, 6], opacity: [0.9, 0.4, 0.9] }}
+              animate={{ r: [8, 14, 8], opacity: [0.9, 0.4, 0.9] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             />
-            <circle cx={origin.x} cy={origin.y} r="3.2" fill="currentColor" className="text-foreground" />
+            <circle cx={origin.x} cy={origin.y} r="4.2" fill="currentColor" className="text-foreground" />
             <text
-              x={origin.x + 10}
-              y={origin.y + 4}
-              fontSize="11"
-              fontFamily="var(--font-mono)"
-              fill="currentColor"
-              className="text-foreground"
+              x={origin.x + 12} y={origin.y - 10}
+              fontSize="13" fontFamily="var(--font-display)"
+              fontWeight="600"
+              fill="currentColor" className="text-foreground"
             >
-              LOS · Lagos
+              KADUNA · HQ
+            </text>
+            <text
+              x={origin.x + 12} y={origin.y + 6}
+              fontSize="10" fontFamily="var(--font-mono)"
+              fill="currentColor" className="text-muted-foreground"
+            >
+              Hafsat Plaza 4 · Constitution Rd
             </text>
           </g>
 
-          {/* destinations */}
+          {/* Destinations */}
           {dests.map((d, i) => {
             const isActive = active === i;
+            // dodge label based on relative x so labels stay inside frame
+            const labelLeft = d.pt.x > W * 0.75;
             return (
               <g
                 key={d.name}
@@ -205,32 +247,30 @@ export function GlobalReachMap() {
                 onClick={() => setActive(i)}
                 tabIndex={0}
               >
-                <circle cx={d.pt.x} cy={d.pt.y} r={isActive ? 14 : 9} fill="transparent" />
+                <circle cx={d.pt.x} cy={d.pt.y} r={isActive ? 16 : 11} fill="transparent" />
                 <motion.circle
-                  cx={d.pt.x}
-                  cy={d.pt.y}
-                  r={isActive ? 5.5 : 3.5}
+                  cx={d.pt.x} cy={d.pt.y}
+                  r={isActive ? 6 : 4}
                   fill="var(--foreground)"
-                  animate={{ scale: isActive ? [1, 1.2, 1] : 1 }}
+                  animate={{ scale: isActive ? [1, 1.25, 1] : 1 }}
                   transition={{ duration: 1.4, repeat: isActive ? Infinity : 0 }}
                 />
                 <circle
-                  cx={d.pt.x}
-                  cy={d.pt.y}
-                  r={isActive ? 10 : 6}
+                  cx={d.pt.x} cy={d.pt.y}
+                  r={isActive ? 12 : 7}
                   fill="none"
                   stroke="var(--blue-glow)"
-                  strokeOpacity={isActive ? 0.9 : 0.35}
+                  strokeOpacity={isActive ? 0.9 : 0.4}
                   strokeWidth="1"
                 />
                 <text
-                  x={d.pt.x + 9}
-                  y={d.pt.y - 7}
-                  fontSize="10"
+                  x={d.pt.x + (labelLeft ? -10 : 10)}
+                  y={d.pt.y - 8}
+                  fontSize="12"
                   fontFamily="var(--font-mono)"
-                  fill="currentColor"
-                  className="text-foreground"
-                  opacity={isActive ? 1 : 0.7}
+                  textAnchor={labelLeft ? "end" : "start"}
+                  fill="currentColor" className="text-foreground"
+                  opacity={isActive ? 1 : 0.85}
                 >
                   {d.name}
                 </text>
@@ -240,17 +280,17 @@ export function GlobalReachMap() {
         </svg>
       </div>
 
-      {/* corridor readout */}
+      {/* Corridor readout */}
       <div className="mt-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
             Active corridor
           </div>
           <div className="mt-2 text-lg font-semibold tracking-tight">
-            Lagos <span className="text-muted-foreground">→</span> {current?.name ?? "—"}
+            Kaduna <span className="text-muted-foreground">→</span> {current?.name ?? "—"}
             {current && (
               <span className="ml-2 text-sm font-normal text-muted-foreground">
-                · {current.country}
+                · {current.region}
               </span>
             )}
           </div>
