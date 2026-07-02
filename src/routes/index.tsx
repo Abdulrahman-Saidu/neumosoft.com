@@ -339,7 +339,74 @@ function WhoWeAre() {
 }
 
 /* ---------- PARTNERS ---------- */
-const PARTNERS = ["Northwind", "Helix", "Arclight", "Monovera", "Stratos", "Lumen Bank", "Vector", "Quanta"];
+const PARTNERS: { name: string; mark: React.ReactNode }[] = [
+  { name: "Northwind", mark: <PartnerMark shape="compass" /> },
+  { name: "Helix", mark: <PartnerMark shape="helix" /> },
+  { name: "Arclight", mark: <PartnerMark shape="arc" /> },
+  { name: "Monovera", mark: <PartnerMark shape="mono" /> },
+  { name: "Stratos", mark: <PartnerMark shape="layers" /> },
+  { name: "Lumen Bank", mark: <PartnerMark shape="lumen" /> },
+  { name: "Vector", mark: <PartnerMark shape="vector" /> },
+  { name: "Quanta", mark: <PartnerMark shape="quanta" /> },
+];
+
+function PartnerMark({ shape }: { shape: string }) {
+  const stroke = "currentColor";
+  const common = { fill: "none", stroke, strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6 text-foreground/80" aria-hidden>
+      {shape === "compass" && (
+        <>
+          <circle cx="12" cy="12" r="9" {...common} />
+          <path d="M8 16l3-8 5 4-8 4z" {...common} />
+        </>
+      )}
+      {shape === "helix" && (
+        <>
+          <path d="M6 4c6 4 6 12 12 16M18 4C12 8 12 16 6 20" {...common} />
+        </>
+      )}
+      {shape === "arc" && (
+        <>
+          <path d="M3 18a9 9 0 0118 0" {...common} />
+          <circle cx="12" cy="18" r="1.6" fill={stroke} />
+        </>
+      )}
+      {shape === "mono" && (
+        <>
+          <rect x="4" y="4" width="16" height="16" rx="3" {...common} />
+          <path d="M8 16V8l4 5 4-5v8" {...common} />
+        </>
+      )}
+      {shape === "layers" && (
+        <>
+          <path d="M12 3l9 5-9 5-9-5 9-5z" {...common} />
+          <path d="M3 13l9 5 9-5" {...common} />
+        </>
+      )}
+      {shape === "lumen" && (
+        <>
+          <circle cx="12" cy="12" r="4" {...common} />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" {...common} />
+        </>
+      )}
+      {shape === "vector" && (
+        <>
+          <path d="M4 20L20 4" {...common} />
+          <rect x="2" y="18" width="4" height="4" rx="1" {...common} />
+          <rect x="18" y="2" width="4" height="4" rx="1" {...common} />
+        </>
+      )}
+      {shape === "quanta" && (
+        <>
+          <circle cx="12" cy="12" r="8" {...common} />
+          <path d="M14 14l4 4" {...common} />
+          <circle cx="12" cy="12" r="3" {...common} />
+        </>
+      )}
+    </svg>
+  );
+}
 
 function Partners() {
   return (
@@ -354,10 +421,11 @@ function Partners() {
         <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border hairline sm:grid-cols-4">
           {PARTNERS.map((p) => (
             <div
-              key={p}
-              className="flex h-24 items-center justify-center bg-surface text-base font-medium tracking-tight text-muted-foreground transition-colors hover:text-foreground"
+              key={p.name}
+              className="flex h-24 items-center justify-center gap-3 bg-surface px-4 text-sm font-medium tracking-tight text-muted-foreground transition-colors hover:text-foreground sm:text-base"
             >
-              {p}
+              {p.mark}
+              <span className="truncate">{p.name}</span>
             </div>
           ))}
         </div>
