@@ -43,75 +43,110 @@ function Home() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Background image — richer, more visible */}
+      {/* Ambient dimmed background (mobile + subtle wash) */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <img
           src={heroBg}
           alt=""
           width={1920}
           height={1280}
-          className="h-full w-full object-cover"
-          style={{ opacity: 0.95 }}
+          className="h-full w-full object-cover md:hidden"
+          style={{ opacity: 0.3 }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, oklch(0 0 0 / 0.35) 0%, oklch(0 0 0 / 0.05) 40%, oklch(0 0 0 / 0.15) 70%, var(--background) 100%)",
+              "linear-gradient(180deg, var(--background) 0%, oklch(0 0 0 / 0.35) 40%, var(--background) 100%)",
           }}
         />
       </div>
-      <div aria-hidden className="absolute inset-0 grid-noise opacity-[0.08]" />
+      <div aria-hidden className="absolute inset-0 grid-noise opacity-[0.06]" />
 
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-28 pb-24 sm:px-8 sm:pt-40 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-14 md:pb-32">
+        {/* Text column */}
+        <div className="relative">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 rounded-full border hairline px-4 py-1.5 text-xs text-muted-foreground backdrop-blur"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-foreground/60" />
+            Engineering studio · Kaduna, Nigeria · est. 2021
+          </motion.div>
 
-      <div className="mx-auto max-w-7xl px-5 pt-28 pb-24 sm:px-8 sm:pt-40 md:pb-32">
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 text-[10.5vw] font-semibold leading-[0.98] tracking-[-0.04em] text-display sm:text-6xl md:text-[64px] lg:text-[80px]"
+          >
+            Building the software, ventures, and platforms shaping what comes next.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mt-6 max-w-lg text-base text-muted-foreground sm:text-lg"
+          >
+            B2B. B2C. Simply SaaS. An African engineering studio partnering
+            with teams that ship.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+              style={{ background: "var(--gradient-brand)" }}
+            >
+              Get in touch <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/solutions"
+              className="inline-flex items-center gap-2 rounded-full border hairline bg-background/40 px-5 py-2.5 text-sm font-medium backdrop-blur hover:bg-secondary/60"
+            >
+              See what we do
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Image column */}
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto flex max-w-fit items-center gap-2 rounded-full border hairline px-4 py-1.5 text-xs text-muted-foreground backdrop-blur"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative hidden md:block"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-foreground/60" />
-          Engineering studio · est. 2021
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-8 max-w-5xl text-center text-[12vw] font-semibold leading-[0.95] tracking-[-0.04em] text-display sm:text-6xl md:text-[88px]"
-        >
-          Building the software,<br className="hidden sm:block" /> ventures, and platforms<br className="hidden sm:block" /> shaping what comes next.
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mx-auto mt-7 max-w-xl text-center text-base text-muted-foreground sm:text-lg"
-        >
-          B2B. B2C. Simply SaaS.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
-        >
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+          <div className="relative overflow-hidden rounded-3xl border hairline shadow-elegant">
+            <img
+              src={heroBg}
+              alt="Neumosoft engineers collaborating in the Kaduna studio"
+              width={1920}
+              height={1280}
+              className="h-[560px] w-full object-cover"
+              style={{ opacity: 0.3, filter: "saturate(0.9)" }}
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 55%, var(--background) 100%)",
+              }}
+            />
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] opacity-40 blur-3xl"
             style={{ background: "var(--gradient-brand)" }}
-          >
-            Get in touch <ArrowUpRight className="h-4 w-4" />
-          </Link>
-          <Link
-            to="/solutions"
-            className="inline-flex items-center gap-2 rounded-full border hairline bg-background/40 px-5 py-2.5 text-sm font-medium backdrop-blur hover:bg-secondary/60"
-          >
-            See what we do
-          </Link>
+          />
         </motion.div>
       </div>
     </section>
