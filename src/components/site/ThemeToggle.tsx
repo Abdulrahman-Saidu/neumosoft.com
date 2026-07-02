@@ -1,26 +1,26 @@
 import { useEffect, useState } from "react";
-import { Moon, Sun, CloudSun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const STORAGE_KEY = "neumosoft-theme";
 
-type Theme = "dark" | "graphite" | "paper";
-const ORDER: Theme[] = ["dark", "graphite", "paper"];
+type Theme = "brand" | "black";
+const ORDER: Theme[] = ["brand", "black"];
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  root.classList.toggle("dark", theme === "dark");
-  root.classList.toggle("graphite", theme === "graphite");
-  root.classList.toggle("paper", theme === "paper");
-  root.style.colorScheme = theme === "paper" ? "light" : "dark";
+  // Legacy classes cleared
+  root.classList.remove("graphite", "paper");
+  root.classList.toggle("dark", theme === "black");
+  root.style.colorScheme = "dark";
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("brand");
 
   useEffect(() => {
-    const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "dark";
-    const safe: Theme = ORDER.includes(stored) ? stored : "dark";
+    const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "brand";
+    const safe: Theme = ORDER.includes(stored) ? stored : "brand";
     setTheme(safe);
     applyTheme(safe);
   }, []);
@@ -32,13 +32,12 @@ export function ThemeToggle() {
     localStorage.setItem(STORAGE_KEY, next);
   };
 
-  const Icon = theme === "dark" ? Moon : theme === "graphite" ? CloudSun : Sun;
-  const label =
-    theme === "dark" ? "Dark" : theme === "graphite" ? "Graphite" : "Light";
+  const Icon = theme === "brand" ? Sun : Moon;
+  const label = theme === "brand" ? "Brand" : "Black";
 
   return (
     <button
-      aria-label={`Theme: ${label}. Click to cycle.`}
+      aria-label={`Theme: ${label}. Click to toggle.`}
       title={`Theme: ${label}`}
       onClick={cycle}
       className="relative grid h-9 w-9 place-items-center rounded-full border hairline transition-colors hover:bg-muted"
