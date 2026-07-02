@@ -3,8 +3,7 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant graphite (&:is(.graphite *));
-@custom-variant paper (&:is(.paper *));
+
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
