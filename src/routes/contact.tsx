@@ -150,6 +150,54 @@ function ContactPage() {
         </div>
       </section>
 
+      {/* Inside the studio */}
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <Reveal>
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Inside the studio</p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-display sm:text-4xl md:text-5xl">
+                Where the work actually happens.
+              </h2>
+            </div>
+            <p className="hidden max-w-xs text-sm text-muted-foreground md:block">
+              Hafsat Plaza, Constitution Road. Coffee's on when you arrive.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-6 md:grid-rows-2 md:gap-5">
+          <Reveal className="md:col-span-4 md:row-span-2">
+            <figure className="group relative h-72 overflow-hidden rounded-2xl border hairline md:h-full">
+              <img src={spaceA} alt="Neumosoft boardroom with zebra blinds"
+                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">01 / Boardroom</p>
+                <p className="mt-1 text-lg font-medium text-white">Kaduna, WAT</p>
+              </div>
+            </figure>
+          </Reveal>
+          <Reveal delay={0.08} className="md:col-span-2">
+            <figure className="group relative h-56 overflow-hidden rounded-2xl border hairline md:h-full">
+              <img src={spaceB} alt="Neumosoft workspace"
+                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+              <figcaption className="absolute left-4 top-4 rounded-full bg-black/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+                02 / Focus room
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={0.14} className="md:col-span-2">
+            <figure className="group relative h-56 overflow-hidden rounded-2xl border hairline md:h-full">
+              <img src={spaceC} alt="Hafsat Plaza atrium"
+                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+              <figcaption className="absolute left-4 top-4 rounded-full bg-black/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+                03 / Atrium
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Map — Kaduna, Nigeria */}
       <section className="mx-auto max-w-7xl px-5 pb-28 sm:px-8">
         <Reveal>
