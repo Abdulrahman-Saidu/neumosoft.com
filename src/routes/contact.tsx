@@ -5,6 +5,9 @@ import { ArrowUpRight, Check, Github, Linkedin, Mail, MapPin, Phone, Twitter } f
 import { PageTransition } from "@/components/site/PageTransition";
 import { Reveal } from "@/components/site/Reveal";
 import contactHero from "@/assets/contact-hero.jpg";
+import spaceA from "@/assets/contact-space.jpg";
+import spaceB from "@/assets/contact-space-2.jpg";
+import spaceC from "@/assets/contact-space-3.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
