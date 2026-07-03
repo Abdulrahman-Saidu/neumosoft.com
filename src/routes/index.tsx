@@ -43,21 +43,28 @@ function Home() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Ambient dimmed background (mobile + subtle wash) */}
+      {/* Ambient background — hero image visible on mobile, subtle vignette on all */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <img
           src={heroBg}
           alt=""
           width={1920}
           height={1280}
-          className="h-full w-full object-cover md:hidden"
-          style={{ opacity: 0.3 }}
+          className="h-full w-full object-cover object-center md:hidden"
+          style={{ opacity: 0.55 }}
         />
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 md:hidden"
           style={{
             background:
-              "linear-gradient(180deg, var(--background) 0%, oklch(0 0 0 / 0.35) 40%, var(--background) 100%)",
+              "linear-gradient(180deg, oklch(0 0 0 / 0.55) 0%, oklch(0 0 0 / 0.35) 40%, var(--background) 92%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden md:block"
+          style={{
+            background:
+              "linear-gradient(180deg, var(--background) 0%, transparent 30%, var(--background) 100%)",
           }}
         />
       </div>
@@ -130,15 +137,15 @@ function Hero() {
               alt="Neumosoft engineers collaborating in the Kaduna studio"
               width={1920}
               height={1280}
-              className="h-[560px] w-full object-cover"
-              style={{ opacity: 0.3, filter: "saturate(0.9)" }}
+              className="h-[560px] w-full object-cover object-center"
+              style={{ opacity: 1, filter: "saturate(1.05) contrast(1.02)" }}
             />
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, transparent 55%, var(--background) 100%)",
+                  "linear-gradient(180deg, transparent 65%, var(--background) 100%)",
               }}
             />
           </div>
