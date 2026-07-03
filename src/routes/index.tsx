@@ -137,15 +137,15 @@ function Hero() {
               alt="Neumosoft engineers collaborating in the Kaduna studio"
               width={1920}
               height={1280}
-              className="h-[560px] w-full object-cover"
-              style={{ opacity: 0.3, filter: "saturate(0.9)" }}
+              className="h-[560px] w-full object-cover object-center"
+              style={{ opacity: 1, filter: "saturate(1.05) contrast(1.02)" }}
             />
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, transparent 55%, var(--background) 100%)",
+                  "linear-gradient(180deg, transparent 65%, var(--background) 100%)",
               }}
             />
           </div>
