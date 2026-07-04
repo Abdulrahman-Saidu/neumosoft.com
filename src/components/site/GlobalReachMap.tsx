@@ -121,7 +121,7 @@ export function GlobalReachMap() {
             Reach · Origin Kaduna, Nigeria
           </p>
           <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Built in Kaduna. Deployed across the North.
+            Built in Kaduna. Deployed nationwide.
           </h3>
         </div>
         <p className="text-xs text-muted-foreground sm:text-right">
