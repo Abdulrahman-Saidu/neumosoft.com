@@ -24,15 +24,18 @@ const ORIGIN = { name: "Kaduna", region: "HQ · Kaduna State", lat: 10.5222, lon
 
 type City = { name: string; region: string; lat: number; lon: number; note: string };
 const DESTINATIONS: City[] = [
-  { name: "Abuja",      region: "FCT",            lat: 9.0765,  lon: 7.3986, note: "Federal capital · gov & enterprise deployments" },
-  { name: "Kano",       region: "Kano State",     lat: 12.0022, lon: 8.5920, note: "Northern commerce hub · fintech rollouts" },
-  { name: "Katsina",    region: "Katsina State",  lat: 12.9908, lon: 7.6018, note: "Agri-payments · cooperative platforms" },
-  { name: "Sokoto",     region: "Sokoto State",   lat: 13.0059, lon: 5.2476, note: "North-west identity & utility programs" },
-  { name: "Maiduguri",  region: "Borno State",    lat: 11.8311, lon: 13.1510, note: "North-east field operations & resilience" },
-  { name: "Bauchi",     region: "Bauchi State",   lat: 10.3103, lon: 9.8437, note: "Municipal & health-tech systems" },
-  { name: "Jos",        region: "Plateau State",  lat: 9.8965,  lon: 8.8583, note: "Cross-industry SaaS · engineering community" },
-  { name: "Zaria",      region: "Kaduna State",   lat: 11.0855, lon: 7.7199, note: "Academic partnerships · residency talent pool" },
-  { name: "Ilorin",     region: "Kwara State",    lat: 8.4966,  lon: 4.5421, note: "North-central gateway · logistics" },
+  { name: "Abuja",       region: "FCT",             lat: 9.0765,  lon: 7.3986,  note: "Federal capital · gov & enterprise deployments" },
+  { name: "Kano",        region: "Kano State",      lat: 12.0022, lon: 8.5920,  note: "Northern commerce hub · fintech rollouts" },
+  { name: "Sokoto",      region: "Sokoto State",    lat: 13.0059, lon: 5.2476,  note: "North-west identity & utility programs" },
+  { name: "Maiduguri",   region: "Borno State",     lat: 11.8311, lon: 13.1510, note: "North-east field operations & resilience" },
+  { name: "Jos",         region: "Plateau State",   lat: 9.8965,  lon: 8.8583,  note: "Cross-industry SaaS · engineering community" },
+  { name: "Ilorin",      region: "Kwara State",     lat: 8.4966,  lon: 4.5421,  note: "North-central gateway · logistics" },
+  { name: "Lagos",       region: "Lagos State",     lat: 6.5244,  lon: 3.3792,  note: "Commercial capital · fintech & platform partners" },
+  { name: "Ibadan",      region: "Oyo State",       lat: 7.3776,  lon: 3.9470,  note: "South-west enterprise & academic deployments" },
+  { name: "Benin City",  region: "Edo State",       lat: 6.3350,  lon: 5.6037,  note: "Mid-west utility & government systems" },
+  { name: "Port Harcourt", region: "Rivers State",  lat: 4.8156,  lon: 7.0498,  note: "Energy corridor · industrial automation" },
+  { name: "Enugu",       region: "Enugu State",     lat: 6.5244,  lon: 7.5086,  note: "South-east SaaS & developer community" },
+  { name: "Calabar",     region: "Cross River",     lat: 4.9589,  lon: 8.3269,  note: "South-south trade & tourism platforms" },
 ];
 
 /** Rough Nigeria outline (approximate polygon of border points). */
