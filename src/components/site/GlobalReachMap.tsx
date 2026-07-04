@@ -168,19 +168,15 @@ export function GlobalReachMap() {
             ))}
           </g>
 
-          {/* Faint "Northern Nigeria" band callout */}
-          <line
-            x1="0" y1={project(10, 0).y} x2={W} y2={project(10, 0).y}
-            stroke="var(--hairline)" strokeDasharray="4 6" opacity="0.6"
-          />
+          {/* Coverage band callout */}
           <text
-            x={W - 12} y={project(10, 0).y - 8}
+            x={W - 12} y={24}
             fontSize="11" fontFamily="var(--font-mono)"
             textAnchor="end"
             fill="currentColor" className="text-muted-foreground"
-            opacity="0.9"
+            opacity="0.8"
           >
-            NORTHERN NIGERIA CORRIDOR
+            NATIONWIDE COVERAGE · NIGERIA
           </text>
 
           {/* Arcs */}
