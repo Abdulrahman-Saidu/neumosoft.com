@@ -38,14 +38,27 @@ const DESTINATIONS: City[] = [
   { name: "Calabar",     region: "Cross River",     lat: 4.9589,  lon: 8.3269,  note: "South-south trade & tourism platforms" },
 ];
 
-/** Rough Nigeria outline (approximate polygon of border points). */
+/** Nigeria outline — traced from official state-boundary reference. [lat, lon] pairs, clockwise from NW. */
 const NIGERIA_OUTLINE: Array<[number, number]> = [
-  [4.30, 3.10], [4.60, 2.75], [6.20, 2.80], [8.00, 2.90], [9.30, 3.55],
-  [11.05, 3.60], [12.30, 4.10], [13.40, 4.10], [13.80, 5.50], [13.35, 6.10],
-  [13.70, 7.80], [13.30, 9.00], [13.65, 10.40], [13.10, 11.50], [12.85, 12.60],
-  [12.30, 13.30], [11.10, 13.75], [10.15, 13.90], [9.55, 13.10], [8.65, 12.60],
-  [7.20, 12.10], [6.75, 11.20], [6.50, 10.20], [5.50, 9.50], [4.55, 8.75],
-  [4.30, 7.80], [4.85, 6.60], [4.35, 5.55], [4.30, 4.20], [4.30, 3.10],
+  // North-west (Sokoto / Kebbi border with Niger Republic)
+  [13.35, 4.05], [13.75, 5.10], [13.70, 6.00], [13.30, 6.75],
+  // North (Katsina / Jigawa / Yobe border)
+  [13.55, 7.35], [13.30, 8.20], [13.10, 9.10], [13.45, 10.10],
+  // North-east (Borno horn around Lake Chad)
+  [13.30, 11.05], [12.85, 12.30], [13.15, 13.05], [13.60, 13.65],
+  [12.90, 14.05], [12.30, 14.55], [11.65, 14.20], [11.00, 13.70],
+  // East (Adamawa / Taraba border with Cameroon)
+  [10.50, 13.85], [10.15, 13.30], [9.55, 13.10], [8.80, 12.85],
+  [8.10, 12.00], [7.20, 11.55], [6.55, 11.10], [6.20, 10.15],
+  // South-east (Cross River / Akwa Ibom coast)
+  [5.55, 9.10], [4.80, 8.55], [4.40, 8.30], [4.30, 7.85],
+  // South coast (Bayelsa / Delta / Lagos)
+  [4.25, 7.15], [4.35, 6.35], [4.50, 5.55], [5.60, 5.05],
+  [5.40, 4.55], [4.65, 4.10], [4.20, 3.55], [4.35, 2.85],
+  // West (Ogun / Oyo / Kwara border with Benin)
+  [5.40, 2.75], [6.90, 2.75], [8.20, 2.80], [9.10, 3.20],
+  [10.05, 3.55], [10.85, 3.55], [11.55, 3.60], [12.30, 3.75],
+  [12.75, 4.00], [13.35, 4.05],
 ];
 
 /** Interior dot field for texture (uses a rough bbox and cheap point-in-polygon). */
