@@ -38,70 +38,6 @@ const DESTINATIONS: City[] = [
   { name: "Calabar",     region: "Cross River",     lat: 4.9589,  lon: 8.3269,  note: "South-south trade & tourism platforms" },
 ];
 
-/** Nigeria outline — traced from official state-boundary reference. [lat, lon] pairs, clockwise from NW. */
-const NIGERIA_OUTLINE: Array<[number, number]> = [
-  // North-west (Sokoto / Kebbi border with Niger Republic)
-  [13.35, 4.05], [13.75, 5.10], [13.70, 6.00], [13.30, 6.75],
-  // North (Katsina / Jigawa / Yobe border)
-  [13.55, 7.35], [13.30, 8.20], [13.10, 9.10], [13.45, 10.10],
-  // North-east (Borno horn around Lake Chad)
-  [13.30, 11.05], [12.85, 12.30], [13.15, 13.05], [13.60, 13.65],
-  [12.90, 14.05], [12.30, 14.55], [11.65, 14.20], [11.00, 13.70],
-  // East (Adamawa / Taraba border with Cameroon)
-  [10.50, 13.85], [10.15, 13.30], [9.55, 13.10], [8.80, 12.85],
-  [8.10, 12.00], [7.20, 11.55], [6.55, 11.10], [6.20, 10.15],
-  // South-east (Cross River / Akwa Ibom coast)
-  [5.55, 9.10], [4.80, 8.55], [4.40, 8.30], [4.30, 7.85],
-  // South coast (Bayelsa / Delta / Lagos)
-  [4.25, 7.15], [4.35, 6.35], [4.50, 5.55], [5.60, 5.05],
-  [5.40, 4.55], [4.65, 4.10], [4.20, 3.55], [4.35, 2.85],
-  // West (Ogun / Oyo / Kwara border with Benin)
-  [5.40, 2.75], [6.90, 2.75], [8.20, 2.80], [9.10, 3.20],
-  [10.05, 3.55], [10.85, 3.55], [11.55, 3.60], [12.30, 3.75],
-  [12.75, 4.00], [13.35, 4.05],
-];
-
-/** Interior dot field for texture (uses a rough bbox and cheap point-in-polygon). */
-function pointInPolygon(px: number, py: number, poly: Array<[number, number]>) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [yi, xi] = poly[i];
-    const [yj, xj] = poly[j];
-    const intersect =
-      yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-const INTERIOR_DOTS = (() => {
-  const pts: Array<[number, number]> = [];
-  const step = 0.45;
-  for (let lat = LAT_MIN; lat <= LAT_MAX; lat += step) {
-    for (let lon = LON_MIN; lon <= LON_MAX; lon += step) {
-      if (pointInPolygon(lon, lat, NIGERIA_OUTLINE)) {
-        // sprinkle
-        const h = Math.abs(Math.sin(lat * 12.9898 + lon * 78.233) * 43758.5453) % 1;
-        if (h < 0.75) {
-          const { x, y } = project(lat, lon);
-          pts.push([x, y]);
-        }
-      }
-    }
-  }
-  return pts;
-})();
-
-const OUTLINE_PATH = (() => {
-  const first = project(NIGERIA_OUTLINE[0][0], NIGERIA_OUTLINE[0][1]);
-  let d = `M ${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
-  for (let i = 1; i < NIGERIA_OUTLINE.length; i++) {
-    const p = project(NIGERIA_OUTLINE[i][0], NIGERIA_OUTLINE[i][1]);
-    d += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-  }
-  return d + " Z";
-})();
-
 /** Curved arc from origin to destination. */
 function arcPath(a: { x: number; y: number }, b: { x: number; y: number }) {
   const mx = (a.x + b.x) / 2;
@@ -147,7 +83,7 @@ export function GlobalReachMap() {
           viewBox={`0 0 ${W} ${H}`}
           className="block h-auto w-full"
           role="img"
-          aria-label="Map of Nigeria showing Neumosoft delivery corridors from Kaduna"
+          aria-label="Neumosoft delivery routes from Kaduna across Nigeria"
         >
           <defs>
             <radialGradient id="originGlow" cx="50%" cy="50%" r="50%">
@@ -159,27 +95,7 @@ export function GlobalReachMap() {
               <stop offset="20%" stopColor="var(--blue-glow)" stopOpacity="0.9" />
               <stop offset="100%" stopColor="var(--cyan-glow)" stopOpacity="0.9" />
             </linearGradient>
-            <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--blue-glow)" stopOpacity="0.10" />
-              <stop offset="100%" stopColor="var(--blue-glow)" stopOpacity="0.02" />
-            </linearGradient>
           </defs>
-
-          {/* Nigeria filled outline */}
-          <path
-            d={OUTLINE_PATH}
-            fill="url(#landGrad)"
-            stroke="var(--blue-glow)"
-            strokeOpacity="0.5"
-            strokeWidth="1.2"
-          />
-
-          {/* Interior dot texture */}
-          <g fill="currentColor" className="text-foreground" opacity="0.28">
-            {INTERIOR_DOTS.map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r={1.2} />
-            ))}
-          </g>
 
           {/* Coverage band callout */}
           <text
