@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { PageTransition } from "@/components/site/PageTransition";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-img.jpg";
 import whoWeAre from "@/assets/who-we-are.jpg";
 import offeringStudio from "@/assets/offering-studio.jpg";
 import offeringVenture from "@/assets/offering-venture.jpg";
@@ -12,11 +12,14 @@ import offeringPlatform from "@/assets/offering-platform.jpg";
 import post1 from "@/assets/post-1.jpg";
 import post2 from "@/assets/post-2.jpg";
 import ctaBg from "@/assets/cta-bg.jpg";
+import africasTalking from "@/assets/partners/at.png";
+import monnify from "@/assets/partners/monnify.png";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Neumosoft — The complete software suite" },
+      { title: "Neumosoft" },
       { name: "description", content: "Engineering studio building production-grade software, ventures, and platforms for B2B and B2C teams." },
       { property: "og:title", content: "Neumosoft — The complete software suite" },
       { property: "og:description", content: "B2B. B2C. Simply SaaS." },
@@ -70,24 +73,14 @@ function Hero() {
       </div>
       <div aria-hidden className="absolute inset-0 grid-noise opacity-[0.06]" />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-28 pb-24 sm:px-8 sm:pt-40 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-14 md:pb-32">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-28 pb-24 sm:px-8 sm:pt-20 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-14 md:pb-32">
         {/* Text column */}
         <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border hairline px-4 py-1.5 text-xs text-muted-foreground backdrop-blur"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground/60" />
-            Engineering studio · Kaduna, Nigeria · est. 2021
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 text-[10.5vw] font-semibold leading-[0.98] tracking-[-0.04em] text-display sm:text-6xl md:text-[64px] lg:text-[80px]"
+            className="mt-6 text-[10.5vw] font-semibold leading-[0.98] tracking-[-0.04em] text-display sm:text-6xl md:text-[64px] lg:text-[55px]"
           >
             Building the software, ventures, and platforms shaping what comes next.
           </motion.h1>
@@ -98,8 +91,7 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mt-6 max-w-lg text-base text-muted-foreground sm:text-lg"
           >
-            B2B. B2C. Simply SaaS. An African engineering studio partnering
-            with teams that ship.
+            B2B. B2C. Pure SaaS. A Nigerian software company partnering with teams that ship.
           </motion.p>
 
           <motion.div
@@ -164,20 +156,20 @@ function Hero() {
 const OFFERINGS = [
   {
     eyebrow: "01",
-    title: "The Studio",
-    body: "A dedicated product team — design, engineering, and architecture — embedded with you from discovery to launch.",
+    title: "Embedded Teams",
+    body: "Design, engineering, and architecture — fully embedded with your team from discovery through launch.",
     image: offeringStudio,
   },
   {
     eyebrow: "02",
     title: "Venture Build",
-    body: "We co-build SaaS products end-to-end. Strategy, technical foundations, and a launch-ready platform.",
+    body: "We co-build SaaS products end-to-end. Strategy, technical foundations, and a launch-ready platform — built to scale.",
     image: offeringVenture,
   },
   {
     eyebrow: "03",
-    title: "Platform Services",
-    body: "Long-term partnership for scaling teams: infrastructure, security, and continuous engineering capacity.",
+    title: "Platform & Growth",
+    body: "Long-term engineering partnership for scaling teams. Infrastructure, security, and continuous delivery capacity.",
     image: offeringPlatform,
   },
 ];
@@ -187,7 +179,7 @@ function Offerings() {
     <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
       <Reveal>
         <SectionLabel>Our offerings</SectionLabel>
-        <h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-display sm:text-5xl md:text-6xl">
+        <h2 className="mt-5 max-w-3xl text-2xl font-semibold tracking-tight text-display sm:text-4xl md:text-4xl">
           Three ways we work.
         </h2>
       </Reveal>
@@ -220,7 +212,7 @@ function Offerings() {
               </div>
               <div className="flex flex-1 flex-col justify-between p-7">
                 <div>
-                  <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{o.title}</h3>
+                  <h3 className="text-xl font-semibold tracking-tight md:text-3xl">{o.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{o.body}</p>
                 </div>
                 <div className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-foreground/85">
@@ -238,10 +230,10 @@ function Offerings() {
 
 /* ---------- IMPACT METRICS ---------- */
 const METRICS = [
-  { value: 40, suffix: "+", label: "Products shipped" },
-  { value: 12, prefix: "$", suffix: "M", label: "Client revenue enabled" },
-  { value: 120, suffix: "+", label: "Engineers in network" },
-  { value: 24, suffix: "", label: "Enterprise partners" },
+  { value: 3, suffix: "+", label: "Products" },
+  { value: 2, suffix: "+", label: "Years building" },
+  { value: 2, suffix: "+", label: "Active clients" },
+  { value: 2, suffix: "", label: "Countries served" },
 ];
 
 function ImpactMetrics() {
@@ -313,22 +305,22 @@ function WhoWeAre() {
         </Reveal>
         <Reveal delay={0.1}>
           <SectionLabel>Who we are</SectionLabel>
-          <h2 className="mt-5 text-4xl font-semibold tracking-tight text-display sm:text-5xl md:text-6xl">
+          <h2 className="mt-5 text-2xl font-semibold tracking-tight text-display sm:text-4xl md:text-5xl">
             Software, with intent.
           </h2>
           <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
             <p>
-              Neumosoft is an engineering studio. We work directly with founders, product
+              Neumosoft is a software company based in Nigeria. We work directly with founders, product
               leaders, and institutions to build real platforms — through structured
               engagements, technical partnerships, and hands-on delivery that goes
               beyond consulting.
             </p>
             <p>
-              We do not work with everyone. We work with teams ready to commit to the
-              process: founders building viable businesses, leaders measuring success by
-              outcomes rather than outputs, and organizations willing to ship.
+              We do not work with everyone. We work with teams ready to commit:
+              founders building viable businesses, leaders who measure success by
+              outcomes over outputs, and organizations that ship.
             </p>
-            <p>If that is you or your team, we should talk.</p>
+            <p>If that is you, we should talk.</p>
           </div>
           <div className="mt-8">
             <Link
@@ -346,93 +338,35 @@ function WhoWeAre() {
 }
 
 /* ---------- PARTNERS ---------- */
-const PARTNERS: { name: string; mark: React.ReactNode }[] = [
-  { name: "Northwind", mark: <PartnerMark shape="compass" /> },
-  { name: "Helix", mark: <PartnerMark shape="helix" /> },
-  { name: "Arclight", mark: <PartnerMark shape="arc" /> },
-  { name: "Monovera", mark: <PartnerMark shape="mono" /> },
-  { name: "Stratos", mark: <PartnerMark shape="layers" /> },
-  { name: "Lumen Bank", mark: <PartnerMark shape="lumen" /> },
-  { name: "Vector", mark: <PartnerMark shape="vector" /> },
-  { name: "Quanta", mark: <PartnerMark shape="quanta" /> },
+const PARTNERS: { name: string; logo: string }[] = [
+  { name: "Africa's Talking", logo: africasTalking },
 ];
-
-function PartnerMark({ shape }: { shape: string }) {
-  const stroke = "currentColor";
-  const common = { fill: "none", stroke, strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 text-foreground/80" aria-hidden>
-      {shape === "compass" && (
-        <>
-          <circle cx="12" cy="12" r="9" {...common} />
-          <path d="M8 16l3-8 5 4-8 4z" {...common} />
-        </>
-      )}
-      {shape === "helix" && (
-        <>
-          <path d="M6 4c6 4 6 12 12 16M18 4C12 8 12 16 6 20" {...common} />
-        </>
-      )}
-      {shape === "arc" && (
-        <>
-          <path d="M3 18a9 9 0 0118 0" {...common} />
-          <circle cx="12" cy="18" r="1.6" fill={stroke} />
-        </>
-      )}
-      {shape === "mono" && (
-        <>
-          <rect x="4" y="4" width="16" height="16" rx="3" {...common} />
-          <path d="M8 16V8l4 5 4-5v8" {...common} />
-        </>
-      )}
-      {shape === "layers" && (
-        <>
-          <path d="M12 3l9 5-9 5-9-5 9-5z" {...common} />
-          <path d="M3 13l9 5 9-5" {...common} />
-        </>
-      )}
-      {shape === "lumen" && (
-        <>
-          <circle cx="12" cy="12" r="4" {...common} />
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" {...common} />
-        </>
-      )}
-      {shape === "vector" && (
-        <>
-          <path d="M4 20L20 4" {...common} />
-          <rect x="2" y="18" width="4" height="4" rx="1" {...common} />
-          <rect x="18" y="2" width="4" height="4" rx="1" {...common} />
-        </>
-      )}
-      {shape === "quanta" && (
-        <>
-          <circle cx="12" cy="12" r="8" {...common} />
-          <path d="M14 14l4 4" {...common} />
-          <circle cx="12" cy="12" r="3" {...common} />
-        </>
-      )}
-    </svg>
-  );
-}
 
 function Partners() {
   return (
     <section className="border-y hairline">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <Reveal>
-          <SectionLabel>Clients & partners</SectionLabel>
+          <SectionLabel>Partners</SectionLabel>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground md:text-base">
-            We've had the joy of collaborating with these teams and many more over the last few years.
+            Companies and platforms we build with and alongside.
           </p>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border hairline sm:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border hairline sm:grid-cols-1">
           {PARTNERS.map((p) => (
             <div
               key={p.name}
-              className="flex h-24 items-center justify-center gap-3 bg-surface px-4 text-sm font-medium tracking-tight text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+              className="flex h-24 flex-row items-center justify-center gap-3 bg-surface px-4 sm:px-8"
             >
-              {p.mark}
-              <span className="truncate">{p.name}</span>
+              <img
+                src={p.logo}
+                alt={p.name}
+                className="max-h-10 w-auto object-contain opacity-70 transition-opacity hover:opacity-100"
+                draggable={false}
+              />
+              <span className="text-xs font-medium text-muted-foreground sm:text-sm">
+                {p.name}
+              </span>
             </div>
           ))}
         </div>
@@ -445,18 +379,19 @@ function Partners() {
 const POSTS = [
   {
     tag: "Engineering",
-    date: "April 19, 2026",
-    title: "Designing platforms that survive their second year.",
-    excerpt: "Most SaaS systems collapse under their own success. A framework for building for the year-two team, not the launch team.",
+    date: "November 12, 2024",
+    title: "Consistency is the only project management tool that actually works.",
+    excerpt: "Not the best framework. Not the biggest team. The teams that ship are the ones that show up the same way every single day.",
     image: post1,
   },
   {
-    tag: "Studio notes",
-    date: "January 9, 2026",
-    title: "Neumosoft achieves SOC 2 Type II — what it changed internally.",
-    excerpt: "Compliance is usually theatre. Here is what we kept, what we rebuilt, and how it sharpened the engineering practice.",
+    tag: "Client work",
+    date: "February 3, 2025",
+    title: "Engineering the emotions: how we handle clients the right way.",
+    excerpt: "Great software relationships aren't just about code. We learned early that managing expectations and feelings is as technical as managing infrastructure.",
     image: post2,
   },
+
 ];
 
 function RecentPosts() {
@@ -464,7 +399,7 @@ function RecentPosts() {
     <section className="mx-auto max-w-7xl px-5 py-28 sm:px-8">
       <Reveal>
         <SectionLabel>Recent writing</SectionLabel>
-        <h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-display sm:text-5xl">
+        <h2 className="mt-5 max-w-3xl text-2xl font-semibold tracking-tight text-display sm:text-4xl">
           From the studio.
         </h2>
       </Reveal>
@@ -531,7 +466,7 @@ function FinalCTA() {
           />
           <div className="relative grid items-center gap-10 p-10 md:grid-cols-[1.4fr_1fr] md:p-16 lg:p-20">
             <div>
-              <h3 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
+              <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
                 Are you building the next big thing?
               </h3>
               <p className="mt-5 max-w-lg text-white/75 md:text-lg">

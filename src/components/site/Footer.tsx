@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -13,8 +13,8 @@ export function Footer() {
           </p>
           <div className="mt-5 flex items-center gap-2">
             {[
-              { Icon: Linkedin, href: "#", label: "LinkedIn" },
-              { Icon: Twitter, href: "#", label: "Twitter" },
+              { Icon: Linkedin, href: "https://www.linkedin.com/in/neumosoft-technologies-275474374?utm_source=share_via&utm_content=profile&utm_medium=member_android", label: "LinkedIn" },
+              { Icon: Instagram, href: "https://www.instagram.com/neumo.soft?igsh=MXZ5cWNwNGJ5czh4cw==", label: "Twitter" },
               { Icon: Github, href: "#", label: "GitHub" },
             ].map(({ Icon, href, label }) => (
               <a key={label} href={href} aria-label={label}
@@ -27,7 +27,7 @@ export function Footer() {
         <FooterCol title="Company" items={[["About", "/company"], ["Team", "/team"], ["Internship", "/internship"]]} />
         <FooterCol title="Products" items={[["All Products", "/products"], ["Solutions", "/solutions"]]} />
         <FooterCol title="Resources" items={[["News & Events", "/news"]]} />
-        <FooterCol title="Contact" items={[["hello@neumosoft.com", "/contact"], ["Start a project", "/contact"]]} />
+        <FooterCol title="Contact" items={[["contact.neumosoft@gmail.com", "/contact"], ["Start a project", "/contact"]]} />
       </div>
       <div className="border-t hairline">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-8">
