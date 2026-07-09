@@ -38,14 +38,6 @@ const TEAM: Person[] = [
     ],
   },
   {
-    name: "Muhammad Muhammad Nuraddeen",
-    title: "COO",
-    bio: "Oversees day-to-day operations, keeping delivery, process, and the team running in sync.",
-    initials: "MMN",
-    gradient: "linear-gradient(135deg, oklch(0.58 0.16 280), oklch(0.30 0.09 270))",
-    socials: [{ kind: "linkedin", href: "#" }],
-  },
-  {
     name: "Musa Zubairu",
     title: "CTO & Co-Founder",
     bio: "Owns the technical foundation. Architecture, infrastructure, and every critical engineering decision.",
@@ -55,6 +47,14 @@ const TEAM: Person[] = [
       { kind: "linkedin", href: "#" },
       { kind: "github", href: "#" },
     ],
+  },
+  {
+    name: "Muhammad Muhammad Nuraddeen",
+    title: "COO",
+    bio: "Oversees day-to-day operations, keeping delivery, process, and the team running in sync.",
+    initials: "MMN",
+    gradient: "linear-gradient(135deg, oklch(0.58 0.16 280), oklch(0.30 0.09 270))",
+    socials: [{ kind: "linkedin", href: "#" }],
   },
   {
     name: "Ibrahim Usman",

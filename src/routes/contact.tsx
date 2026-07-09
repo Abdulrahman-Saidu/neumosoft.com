@@ -5,9 +5,9 @@ import { useForm, ValidationError } from "@formspree/react";
 import { ArrowUpRight, Check, Github, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react"; import { PageTransition } from "@/components/site/PageTransition";
 import { Reveal } from "@/components/site/Reveal";
 import contactHero from "@/assets/contact-hero.jpg";
-import spaceA from "@/assets/contact-space.jpg";
-import spaceB from "@/assets/offering-studio.jpg";
-import spaceC from "@/assets/contact-space-3.jpg";
+import spaceA from "@/assets/contact-space.png";
+import spaceB from "@/assets/offering-studio.png";
+import spaceC from "@/assets/contact-space-3.png";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -175,7 +175,8 @@ function ContactPage() {
                 <ul className="mt-5 space-y-4 text-sm">
                   <InfoRow icon={Mail} label="contact.neumosoft@gmail.com" href="mailto:contact.neumosoft@gmail.com" />
                   <InfoRow icon={Phone} label="+234 702 579 9968" href="tel:+2347025799968" />
-                  <InfoRow icon={MapPin} label="Hafsat Plaza 4, Constitution Road, Kaduna, Kaduna State, Nigeria" />
+                  <InfoRow icon={MapPin} label="              2nd Floor, No. 4 Hafsat Plaza, Constitution Road Kaduna
+, Kaduna State, Nigeria" />
                 </ul>
               </div>
 
@@ -219,7 +220,7 @@ function ContactPage() {
               </h2>
             </div>
             <p className="hidden max-w-xs text-sm text-muted-foreground md:block">
-              Hafsat Plaza, Constitution Road. Coffee's on when you arrive.
+              2nd Floor, No. 4 Hafsat Plaza, Constitution Road Kaduna
             </p>
           </div>
         </Reveal>

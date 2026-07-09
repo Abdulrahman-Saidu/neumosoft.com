@@ -6,10 +6,10 @@ import { Reveal } from "@/components/site/Reveal";
 import { PageTransition } from "@/components/site/PageTransition";
 import heroBg from "@/assets/hero-img.jpg";
 import whoWeAre from "@/assets/who-we-are.jpg";
-import offeringStudio from "@/assets/offering-studio.jpg";
-import offeringVenture from "@/assets/offering-venture.jpg";
-import offeringPlatform from "@/assets/offering-platform.jpg";
-import post1 from "@/assets/post-1.jpg";
+import offeringStudio from "@/assets/offering-studio.png";
+import offeringVenture from "@/assets/offering-venture.png";
+import offeringPlatform from "@/assets/offering-platform.png";
+import post1 from "@/assets/post-1.png";
 import post2 from "@/assets/post-2.jpg";
 import ctaBg from "@/assets/cta-bg.jpg";
 import africasTalking from "@/assets/partners/at.png";
@@ -349,7 +349,7 @@ function Partners() {
         <Reveal>
           <SectionLabel>Partners</SectionLabel>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground md:text-base">
-            Companies and platforms we build with and alongside.
+            Partners we build and grow with.
           </p>
         </Reveal>
         <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border hairline sm:grid-cols-1">

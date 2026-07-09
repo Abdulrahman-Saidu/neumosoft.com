@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Bell, Instagram, Linkedin } from "lucide-react";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Reveal } from "@/components/site/Reveal";
-import post1 from "@/assets/post-1.jpg";
-import post2 from "@/assets/post-2.jpg";
+import post1 from "@/assets/post-1.png";
+import post2 from "@/assets/post-2.png";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
