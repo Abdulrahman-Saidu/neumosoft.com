@@ -98,8 +98,7 @@ function SolutionsPage() {
               One ecosystem.<br />Three vectors of work.
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-              We ship product surfaces, the data backbone behind them, and the automation that keeps the whole system honest.
-            </p>
+              We build the products you use, the systems behind them, and the automation that keeps everything running without babysitting.            </p>
           </Reveal>
         </div>
       </section>
@@ -165,7 +164,7 @@ function SolutionsPage() {
         </AnimatePresence>
       </section>
 
-    {/* Architecture band with imagery */}
+      {/* Architecture band with imagery */}
       <section className="relative overflow-hidden border-y hairline">
         <div className="mx-auto grid max-w-7xl items-stretch md:grid-cols-2">
           <div className="relative min-h-[320px]">

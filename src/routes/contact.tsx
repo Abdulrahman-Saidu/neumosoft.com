@@ -21,7 +21,7 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const SUBJECTS = ["New project", "Careers", "Press", "Partnership"] as const;
+const SUBJECTS = ["Project", "Siwes/IT", "Internship", "Partnership"] as const;
 
 function ContactPage() {
   const [state, handleSubmit] = useForm("mvzjykzr");
@@ -232,7 +232,6 @@ function ContactPage() {
                 className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">01 / Boardroom</p>
-                <p className="mt-1 text-lg font-medium text-white">Kaduna, WAT</p>
               </div>
             </figure>
           </Reveal>
