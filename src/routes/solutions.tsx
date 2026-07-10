@@ -188,8 +188,7 @@ function SolutionsPage() {
               How data moves through a Neumosoft system.
             </h2>
             <p className="mt-5 max-w-md text-muted-foreground">
-              Edge to API to durable workflows to storage, with logging woven through every hop.
-            </p>
+              Every request moves the same way: through the API, into a workflow if it needs one, then to storage — with logging at each step so nothing gets lost.            </p>
           </div>
         </div>
       </section>
