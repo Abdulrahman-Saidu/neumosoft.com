@@ -264,7 +264,8 @@ function ContactPage() {
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Location</p>
                 <h3 className="mt-1 truncate text-lg font-semibold tracking-tight">
-                  Hafsat Plaza 4 · Constitution Road, Kaduna
+                  HAFSAT PLAZA 4, CONSTITUTION ROAD,
+                  KADUNA, KADUNA STATE, NIGERIA
                 </h3>
               </div>
               <a href="https://www.openstreetmap.org/?mlat=10.5222&mlon=7.4383#map=15/10.5222/7.4383"

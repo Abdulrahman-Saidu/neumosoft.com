@@ -32,7 +32,8 @@ export function Footer() {
       <div className="border-t hairline">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-8">
           <span>© {new Date().getFullYear()} Neumosoft. All rights reserved.</span>
-          <span>Hafsat Plaza 4 · Constitution Rd, Kaduna, Nigeria</span>
+          <span>HAFSAT PLAZA 4, CONSTITUTION ROAD,
+            KADUNA, KADUNA STATE, NIGERIA</span>
         </div>
       </div>
 
