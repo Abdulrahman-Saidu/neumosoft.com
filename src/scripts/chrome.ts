@@ -35,6 +35,19 @@ if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) import
   requestAnimationFrame(raf);
 }, () => {});
 
+/* The Down key rests at each section while it plays (keys.ts, fetched at the first press).
+   "steps" is how far it has drawn the project steps, or null while the scroll decides; "drawn" is what is on screen. */
+export const tour: { steps: number | null; drawn: number } = { steps: null, drawn: 0 };
+export const jump = (y: number) => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); };
+if (!reduced) {
+  const first = (e: KeyboardEvent) => {
+    if (e.key !== 'ArrowDown') return;
+    removeEventListener('keydown', first);
+    import('./keys').catch(() => {}); // without it the key scrolls as on any page
+  };
+  addEventListener('keydown', first);
+}
+
 /* Navigation. A place is a section, or a position inside the pinned services scene. */
 const places = new Map<string, { y: () => number; part?: Element }>([['top', { y: () => 0 }]]);
 export const definePlace = (id: string, y: () => number, part?: Element) => places.set(id, { y, part });

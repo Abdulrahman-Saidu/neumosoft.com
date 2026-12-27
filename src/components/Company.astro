@@ -55,8 +55,9 @@ const colors = ['cyan', 'blue', 'violet', 'pink', 'cyan'];
   .partners img { width: 76px; height: auto; }
   .partners b { font-size: 1.375rem; font-weight: 640; letter-spacing: -.02em; }
   @media (hover: hover) {
-    .team li:hover i { scale: 1; rotate: 0deg; }
-    .team li:hover b { translate: clamp(34px, 3.4vw, 50px); }
+    /* "show" is the Down key taking the pointer's part (scripts/keys.ts). */
+    .team li:is(:hover, :global(.show)) i { scale: 1; rotate: 0deg; }
+    .team li:is(:hover, :global(.show)) b { translate: clamp(34px, 3.4vw, 50px); }
   }
   /* On phones every role sits under its name, however short the two are. */
   @media (max-width: 760px) { .team li { flex-direction: column; align-items: flex-start; gap: 4px; } }

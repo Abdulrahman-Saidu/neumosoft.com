@@ -38,12 +38,13 @@ import { products } from '../data/site';
   svg .tick { stroke: #000; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .4s var(--ease), opacity .1s; }
   .page { transform: scaleX(calc(1 - var(--n) * .16)); }
   @media (hover: hover) {
-    li:hover .card::before { opacity: .38; }
-    li:hover svg .hot { fill: var(--c); }
-    li:hover .tasks .hot { transition-delay: calc(var(--n) * 260ms); }
-    li:hover svg .tick { stroke-dashoffset: 0; opacity: 1; transition-delay: calc(var(--n) * 260ms + 120ms); }
-    li:hover .cards g { transform: rotate(calc((var(--n) - 1) * -13deg)) translate(calc((var(--n) - 1) * -26px), calc(var(--n) * -6px)); transform-origin: 160px 230px; }
-    li:hover .page { transform: scaleX(calc(1 - (var(--n) + 1) * .5)); }
+    /* "show" is the Down key taking the pointer's part (scripts/keys.ts). */
+    li:is(:hover, :global(.show)) .card::before { opacity: .38; }
+    li:is(:hover, :global(.show)) svg .hot { fill: var(--c); }
+    li:is(:hover, :global(.show)) .tasks .hot { transition-delay: calc(var(--n) * 260ms); }
+    li:is(:hover, :global(.show)) svg .tick { stroke-dashoffset: 0; opacity: 1; transition-delay: calc(var(--n) * 260ms + 120ms); }
+    li:is(:hover, :global(.show)) .cards g { transform: rotate(calc((var(--n) - 1) * -13deg)) translate(calc((var(--n) - 1) * -26px), calc(var(--n) * -6px)); transform-origin: 160px 230px; }
+    li:is(:hover, :global(.show)) .page { transform: scaleX(calc(1 - (var(--n) + 1) * .5)); }
   }
   @media (hover: none) { svg .hot { fill: var(--c); } svg .tick { stroke-dashoffset: 0; opacity: 1; } }
   @media (max-width: 860px) { header, ul { grid-template-columns: minmax(0, 1fr); } }

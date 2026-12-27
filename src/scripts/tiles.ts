@@ -4,7 +4,7 @@
 // service scene, the project steps and the contact form, then blends between the two that the
 // scroll position is between. Nothing is stored between frames except springs and the pointer.
 // What happens inside the service scenes is in scenes.ts, which arrives later.
-import { definePlace, loadPart } from './chrome';
+import { definePlace, loadPart, tour } from './chrome';
 import { $, $$, Spring, blend, clamp, ease, mix, rect, reduced, seg, set, type Box, type Rect } from './geometry';
 import type { Scenes } from './scenes';
 
@@ -155,6 +155,7 @@ definePlace('company', () => at.opening + 0.6 * vh); // where the photo has fini
 
 /* Frame */
 const blendNow = { hero: 0 };
+let keyed = 0, byKey = 0; // the project steps as drawn by the Down key, and how much that counts
 const born = performance.now();
 let last = born, lastScroll = scrollY;
 
@@ -206,7 +207,10 @@ function render(now: number) {
   /* Tiles */
   const markTop = Math.min(at.statement, at.services - vh) , pinAt = clamp(scroll, at.statement, at.services - vh);
   const sceneTop = at.services - scroll > 0 ? at.services - scroll : Math.min(0, at.servicesEnd - scroll);
-  const progress = seg(scroll, at.process - vh * 0.72, at.processEnd - vh * 0.42) * 4;
+  const scrolled = seg(scroll, at.process - vh * 0.72, at.processEnd - vh * 0.42) * 4;
+  if (tour.steps === null) byKey = Math.max(0, byKey - dt * 2);
+  else { keyed = tour.steps; byKey = 1; if (keyed === 4 && scrolled === 4) tour.steps = null; }
+  const progress = tour.drawn = mix(scrolled, keyed, byKey);
   layer.style.clipPath = grid.y > 10 && toLogo < 0.4 ? `inset(${Math.max(0, (grid.y - scroll) * (1 - ease(toLogo * 2.5))).toFixed(1)}px 0 0 0)` : '';
   tiles.forEach((t, i) => {
     const late = i * 0.07, own = (v: number) => ease(clamp((v - late) / (1 - 0.21)));
