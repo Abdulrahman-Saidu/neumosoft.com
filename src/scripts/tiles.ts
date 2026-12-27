@@ -148,7 +148,11 @@ function activate(i: number) {
   scenes?.activate(i);
   panel.style.setProperty('--tint', `var(--${['cyan', 'blue', 'violet', 'pink'][i]})`);
 }
-items.forEach((el, i) => definePlace($('h3 a', el).getAttribute('href')!.split('#')[1], () => at.services + (i + 0.22) * at.step, services));
+items.forEach((el, i) => {
+  const y = () => at.services + (i + 0.22) * at.step;
+  definePlace($('h3 a', el).getAttribute('href')!.split('#')[1], y, services);
+  tour.services.push({ y, played: () => !!scenes?.played(i) });
+});
 
 definePlace('services', () => at.services + 0.22 * at.step, services);
 definePlace('company', () => at.opening + 0.6 * vh); // where the photo has finished opening

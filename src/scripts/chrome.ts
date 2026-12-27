@@ -28,25 +28,21 @@ export function loadPart(section: Element, load: () => Promise<unknown>) {
 
 /* Smooth scrolling is for the mouse wheel. Touch screens already scroll smoothly, so they skip the download. */
 let lenis: Lenis | null = null;
-if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) import('lenis').then(({ default: Smooth }) => {
+const desk = !reduced && matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (desk) import('lenis').then(({ default: Smooth }) => {
   lenis = new Smooth({ lerp: 0.11 });
   if (root.classList.contains('menu-open')) lenis.stop();
   const raf = (t: number) => { lenis!.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }, () => {});
 
-/* The Down key rests at each section while it plays (keys.ts, fetched at the first press).
-   "steps" is how far it has drawn the project steps, or null while the scroll decides; "drawn" is what is on screen. */
-export const tour: { steps: number | null; drawn: number } = { steps: null, drawn: 0 };
+/* The Down key rests at each section while it plays (keys.ts). It comes with the page, not at the first press:
+   by then the browser has begun a scroll of its own, which it finishes later, as a jump.
+   "steps" is how far it has drawn the project steps, or null while the scroll decides; "drawn" is what is on screen.
+   "services" is where each service sits, and whether its example has played to the end. */
+export const tour: { steps: number | null; drawn: number; services: { y: () => number; played: () => boolean }[] } = { steps: null, drawn: 0, services: [] };
 export const jump = (y: number) => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); };
-if (!reduced) {
-  const first = (e: KeyboardEvent) => {
-    if (e.key !== 'ArrowDown') return;
-    removeEventListener('keydown', first);
-    import('./keys').catch(() => {}); // without it the key scrolls as on any page
-  };
-  addEventListener('keydown', first);
-}
+if (desk) import('./keys').catch(() => {}); // without it the key scrolls as on any page
 
 /* Navigation. A place is a section, or a position inside the pinned services scene. */
 const places = new Map<string, { y: () => number; part?: Element }>([['top', { y: () => 0 }]]);

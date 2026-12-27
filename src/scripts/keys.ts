@@ -1,10 +1,10 @@
 // The Down key, pressed or held, scrolls the page and rests at each section until its animation has played.
 // The mouse, touch and every other key scroll as usual, and using any of them ends a rest at once.
-// Not loaded for people who ask for less motion.
+// Not loaded on touch screens, or for people who ask for less motion.
 import { jump, tour } from './chrome';
 import { $, $$, clamp } from './geometry';
 
-type Stop = { parts: Element[]; play: (alive: () => boolean, fits: boolean) => Promise<void>; done?: boolean };
+type Stop = { parts: Element[]; y?: () => number; play: (alive: () => boolean, fits: boolean) => Promise<void>; done?: boolean };
 const STEP = 40; // what one press scrolls in a browser
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const rest = (ms: number) => () => wait(ms);
@@ -31,15 +31,24 @@ const drawSteps = async (alive: () => boolean, fits: boolean) => {
   await wait(600);
 };
 
+// Each service waits for its example: the window, the app, the dashboard, and the night until 07:00.
+const services = tour.services.map(({ y, played }): Stop => ({
+  parts: [], y,
+  play: async (alive) => {
+    for (const start = performance.now(); alive() && !played() && performance.now() - start < 20000;) await wait(100);
+    await wait(900);
+  },
+}));
 const steps: Stop = { parts: [$('[data-process] h2'), $('[data-process] ol')], play: drawSteps };
 const team = $('.team'), partners = $('.partners'), rows = turns($$('li', team), 380, 760);
 const together: Stop = { parts: [team, partners], play: rows };
 const apart: Stop[] = [{ parts: [team], play: rows }, { parts: [partners], play: rest(1000) }];
-const before: Stop[] = [steps, { parts: $$('#products .wrap'), play: turns($$('#products li'), 1100, 1100) }, { parts: [$('.principles')], play: rest(1400) }];
+const before: Stop[] = [...services, steps, { parts: $$('#products .wrap'), play: turns($$('#products li'), 1100, 1100) }, { parts: [$('.principles')], play: rest(1400) }];
 const after: Stop[] = [{ parts: $$('#contact .wrap'), play: rest(1500) }, { parts: $$('[aria-labelledby=visit] .wrap'), play: rest(2000) }];
 
 const head = $('body > header');
 function place(stop: Stop) {
+  if (stop.y) return { stop, fits: true, y: Math.round(stop.y()) };
   const top = stop.parts[0].getBoundingClientRect().top + scrollY, bottom = stop.parts.at(-1)!.getBoundingClientRect().bottom + scrollY;
   const line = head.offsetTop + head.offsetHeight, room = innerHeight - line, fits = bottom - top <= room;
   // In the middle of the screen if there is room, otherwise from its top.

@@ -126,6 +126,8 @@ export function createScenes(stage: HTMLElement, tiles: HTMLElement[]) {
     board,
     resize(boardW: number, scale: number) { W = boardW; compact = W < 640; u = scale; },
     activate(i: number) { active = i; views.forEach((el, n) => { el.inert = n !== i; }); },
+    /** Whether an example has played to the end, or been taken over. */
+    played: (i: number) => touched[i] || (demo.scene === i && (i === 3 ? night === 1 : demo.n >= [2, 3, 3][i])),
     /** How visible the text of a tab is, for scenes with tabs. */
     tab: (scene: number, n: number) => clamp(tabs[scene - 1].weights[n].x * 2.4 - 1.4),
     /** `show` gives each scene's opacity; `playing` is true while the active scene is settled on screen. */
