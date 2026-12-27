@@ -4,6 +4,9 @@ export const site = {
   description: 'Software development company in Kaduna, Nigeria. We build websites, mobile apps, business systems and AI agents for SMEs, companies and organisations.',
 };
 
+// Our own listing on Google Maps.
+const place = encodeURIComponent('Neumosoft, Constitution Road, Kaduna');
+
 export const contact = {
   email: 'contact.neumosoft@gmail.com',
   phone: '+234 702 579 9968',
@@ -11,7 +14,8 @@ export const contact = {
   whatsapp: 'https://wa.me/2347025799968',
   address: ['2nd Floor, No. 4 Hafsat Plaza', 'Constitution Road, Kaduna', 'Kaduna State, Nigeria'],
   hours: 'Monday to Friday, 09:00 to 18:00',
-  map: 'https://www.google.com/maps/search/?api=1&query=Hafsat%20Plaza%2C%20Constitution%20Road%2C%20Kaduna',
+  map: `https://www.google.com/maps/search/?api=1&query=${place}`,
+  mapEmbed: `https://www.google.com/maps?q=${place}&z=17&hl=en&output=embed`,
   linkedin: 'https://www.linkedin.com/in/neumosoft-technologies-275474374',
   instagram: 'https://www.instagram.com/neumo.soft',
   // Same Formspree form the previous site used.

@@ -12,13 +12,13 @@ const { title } = Astro.props; // only pages other than the homepage have one
 const full = title ? `${title} | Neumosoft` : site.title;
 const image = new URL('/img/og.jpg', Astro.site);
 
-// Security policy: the page may only load its own files, and only talk to the form service.
-// A new outside service (analytics, chat, maps) has to be added here or the browser will block it.
+// Security policy: the page may only load its own files, and only talk to the form service and show Google's map.
+// A new outside service (analytics, chat) has to be added here or the browser will block it.
 const early = earlyScript.replaceAll('\r\n', '\n');
-const form = new URL(contact.form).origin;
+const form = new URL(contact.form).origin, map = new URL(contact.mapEmbed).origin;
 const policy = [
   "default-src 'self'", `script-src 'self' 'sha256-${createHash('sha256').update(early).digest('base64')}'`,
-  "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", `connect-src 'self' ${form}`, `form-action 'self' ${form}`,
+  "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", `connect-src 'self' ${form}`, `form-action 'self' ${form}`, `frame-src ${map}`,
   "object-src 'none'", "base-uri 'self'",
 ].join('; ');
 ---

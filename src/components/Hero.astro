@@ -6,9 +6,9 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', {
 const first = ['screen', 'team']; // the largest photos on the first screen, on computers and on phones
 type Cell = { img: string; alt: string } | { slot: number };
 const columns: Cell[][] = [
-  [{ img: 'monitor', alt: 'A Neumosoft developer at work behind a monitor' }, { slot: 0 }, { img: 'mug', alt: 'A Neumosoft mug' }, { img: 'stairs', alt: 'The stairway at the Neumosoft office building' }],
-  [{ slot: 3 }, { img: 'screen', alt: 'A Neumosoft engineer explaining code on a large screen' }, { slot: 2 }, { img: 'team', alt: 'Two colleagues solving a problem at one laptop' }],
-  [{ img: 'room', alt: 'The Neumosoft meeting room' }, { slot: 1 }, { img: 'shirt', alt: 'A Neumosoft shirt with the logo stitched on' }, { img: 'desk', alt: 'A laptop with code on a meeting table' }],
+  [{ img: 'monitor', alt: 'A Neumosoft developer at work behind a monitor' }, { slot: 0 }, { img: 'mug', alt: 'A Neumosoft mug' }, { img: 'app-review', alt: 'Two Neumosoft team members checking an app on a phone' }, { img: 'stairs', alt: 'The stairway at the Neumosoft office building' }],
+  [{ slot: 3 }, { img: 'screen', alt: 'A Neumosoft engineer explaining code on a large screen' }, { slot: 2 }, { img: 'team', alt: 'Two colleagues solving a problem at one laptop' }, { img: 'developer-on-laptop', alt: 'A software developer typing on a laptop' }],
+  [{ img: 'room', alt: 'The Neumosoft meeting room' }, { slot: 1 }, { img: 'shirt', alt: 'A Neumosoft shirt with the logo stitched on' }, { img: 'desk', alt: 'A laptop with code on a meeting table' }, { img: 'product-presentation', alt: 'Team members presenting a farming product on a large screen' }],
 ];
 ---
 <section class="hero now" id="top">

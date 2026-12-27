@@ -1,7 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import { partners, principles, team } from '../data/site';
-import photo from '../assets/company.jpg';
+import photo from '../assets/team-meeting.jpg';
 import africasTalking from '../assets/africas-talking.png';
 const logos = [africasTalking];
 const colors = ['cyan', 'blue', 'violet', 'pink', 'cyan'];
@@ -9,7 +9,7 @@ const colors = ['cyan', 'blue', 'violet', 'pink', 'cyan'];
 <section id="company">
   <div class="opening" data-opening>
     <div class="pin">
-      <Picture src={photo} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1440, 1920, 2400]} sizes="(max-aspect-ratio: 173/100) 173vh, 100vw" quality={50} alt="Three members of the Neumosoft team working through a problem around one laptop" />
+      <Picture src={photo} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1280, 1600, 2158]} sizes="(max-aspect-ratio: 9/10) 91vh, 100vw" quality={50} alt="The Neumosoft team working together around the office meeting table" />
       <div class="wrap" data-reveal>
         <h2>{['Software that fits', 'the way you work.'].map((l, i) => <Fragment><span class="line" style={`--i:${i}`}><span>{l}</span></span>{' '}</Fragment>)}</h2>
         <p data-rise style="--i:4">We work directly with business owners, managers and institutions, from the first meeting to support after launch.</p>
@@ -35,9 +35,9 @@ const colors = ['cyan', 'blue', 'violet', 'pink', 'cyan'];
   .pin { position: relative; height: 100svh; overflow: hidden; display: grid; align-items: end; color: #fff; }
   :global(.js) .pin { position: sticky; top: 0; }
   /* The photo opens from a tile to the whole screen as you scroll. */
-  .pin :global(img) { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 42% 30%; }
+  .pin :global(img) { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 66% 40%; }
   :global(.js) .pin :global(img) { clip-path: inset(calc(16% * var(--k, 1)) calc(34% * var(--k, 1)) round calc(36px * var(--k, 1))); scale: calc(1 + .18 * var(--k, 1)); }
-  .pin::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .82)); opacity: calc(1 - var(--k, 0)); }
+  .pin::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .62) 55%, rgb(0 0 0 / .88)); opacity: calc(1 - var(--k, 0)); }
   :global(.js) .pin .wrap { opacity: calc(1 - 2.4 * var(--k, 1)); }
   .pin .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px 40px; align-items: end; padding-bottom: clamp(36px, 5vw, 72px); }
   .pin p { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.45; text-wrap: balance; }
@@ -58,8 +58,11 @@ const colors = ['cyan', 'blue', 'violet', 'pink', 'cyan'];
     .team li:hover i { scale: 1; rotate: 0deg; }
     .team li:hover b { translate: clamp(34px, 3.4vw, 50px); }
   }
+  /* On phones every role sits under its name, however short the two are. */
+  @media (max-width: 760px) { .team li { flex-direction: column; align-items: flex-start; gap: 4px; } }
   @media (max-width: 860px) {
     .partners { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    .pin :global(img) { object-position: 88% 40%; }
     .pin .wrap, .principles { grid-template-columns: minmax(0, 1fr); }
     :global(.js) .pin :global(img) { clip-path: inset(calc(28% * var(--k, 1)) calc(12% * var(--k, 1)) round calc(28px * var(--k, 1))); }
   }
