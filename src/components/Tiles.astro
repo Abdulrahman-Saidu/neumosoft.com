@@ -1,0 +1,70 @@
+---
+// The four tiles of the logo. One set for the whole page: they leave the hero, assemble into the
+// logo, build each service, mark the project steps, and come back together in the contact form.
+// Positions are worked out in scripts/tiles.ts. The text inside is decoration for each scene.
+import { services } from '../data/site';
+// The three jobs an agent does overnight, before and after.
+const jobs = [
+  ['Customers', '“40 loaves for Friday?”', 'Answered, order taken'],
+  ['Stock', 'Flour is running low', 'Supplier order sent'],
+  ['Accounts', 'New order to bill', 'Invoice sent'],
+];
+const text: Record<string, string[]>[] = [
+  { web: ['Fresh bread,', 'ordered online.'], m0: ['Route map'], m1: ['Order 105'], m2: ['Your details'], s2: ['Front desk'] },
+  { m0: ['3 deliveries', 'left today'], m1: ['Order 104', 'On the way'], m2: [], s2: ['Kitchen'] },
+  { m0: ['Messages'], m1: ['Order 106'], m2: ['Delivery area'], s1: ['Reorder'], s2: ['Delivery'] },
+  { m0: ['Call the office'], m1: ['Order 107'], m2: ['Sign out'], s2: ['Accounts'] },
+];
+// The three products in the shop window: bread, cake, a cup.
+const icons = [
+  '',
+  'M4 14c0-5 3-7 8-7s8 2 8 7c0 2-1 3-3 3H7c-2 0-3-1-3-3zM9 7.6 7.6 11M13 7l-1.4 3.4M17 8l-1.4 3',
+  'M4 19V13h16v6zM4 16c2.7 1.6 5.3-1.6 8 0s5.3 1.6 8 0M12 13V9M12 6.2v.1',
+  'M6 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM17 10h1.5a2 2 0 0 1 0 4H17M9.5 5V3.5M13.5 5V3.5',
+];
+---
+<div class="tiles" data-tiles aria-hidden="true">
+  {services.map((s, i) => (
+    <a class:list={['tile', s.color]} href={`/#${s.id}`} tabindex="-1" draggable="false">
+      <i class="fill"></i>
+      <span class="hero" data-k="hero"><b>{s.name}</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+      {i > 0 && <span class="scene icon" data-k="web"><svg viewBox="0 0 24 24"><path d={icons[i]} /></svg></span>}
+      {i < 3
+        ? <span class="scene job" data-k="job"><b>{jobs[i][0]}</b><em>{jobs[i][1]}</em><em class="done">{jobs[i][2]}</em><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+        : <span class="scene job agent" data-k="job"><b>Agent</b><em data-doing>On duty</em></span>}
+      {Object.entries(text[i]).map(([k, lines]) => lines.length > 0 && <span class:list={['scene', k]} data-k={k}>{lines.map((l) => <b>{l}</b>)}</span>)}
+    </a>
+  ))}
+</div>
+<style>
+  .tiles { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; visibility: hidden; --u: 1px; }
+  :global(.js) .tiles { visibility: visible; }
+  .tile { position: absolute; left: 0; top: 0; overflow: hidden; contain: layout paint style; background: var(--tile); will-change: transform; user-select: none; }
+  .fill { position: absolute; inset: 0; background: var(--c); opacity: 0; }
+  .tile > span { position: absolute; inset: 0; opacity: 0; color: var(--ink); line-height: 1.2; }
+  b { display: block; font-weight: 620; letter-spacing: -.02em; }
+  .hero { display: flex; align-items: flex-end; padding: clamp(12px, 1.3vw, 20px); color: var(--on) !important; font-size: clamp(.8125rem, 1.35vw, 1.3125rem); }
+  svg { position: absolute; top: clamp(10px, 1.1vw, 18px); right: clamp(10px, 1.1vw, 18px); width: clamp(18px, 1.9vw, 28px); fill: none; stroke: currentColor; stroke-width: 2; transition: transform .5s var(--ease); }
+  .icon svg { inset: 0; margin: auto; width: min(calc(var(--u) * 64), 60%); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .scene { padding: calc(var(--u) * 14); font-size: calc(var(--u) * 15); }
+  /* In its own scene a tile is coloured, so its text takes the colour that reads on it. */
+  .cyan .web, .blue .m0, .blue .m1, .violet .s1, .violet .s2, .agent { color: var(--on) !important; }
+  .web { font-size: calc(var(--u) * 27); padding: calc(var(--u) * 20); font-stretch: 108%; }
+  .blue .m0 { font-size: calc(var(--u) * 24); }
+  .m1 { display: flex; flex-direction: column; justify-content: center; }
+  .m1 b + b { font-weight: 450; }
+  .m2 { display: flex; align-items: center; }
+  .s1 { display: flex; align-items: center; padding: calc(var(--u) * 12); }
+  .job { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 3); padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 17); white-space: nowrap; }
+  .compact .job { font-size: calc(var(--u) * 19); padding-inline: calc(var(--u) * 16); }
+  em { font-style: normal; color: var(--mute); transition: opacity .3s, transform .5s var(--ease); }
+  .agent em { color: inherit; } .compact .agent { padding-inline: calc(var(--u) * 10); } .compact .agent em { font-size: calc(var(--u) * 17); }
+  em.done { position: absolute; left: calc(var(--u) * 20); top: 50%; margin-top: calc(var(--u) * 1.5); color: var(--ink); opacity: 0; transform: translateY(60%); }
+  .compact em.done { left: calc(var(--u) * 16); }
+  .tile[data-job='done'] em { opacity: 0; } .tile[data-job='done'] em.done { opacity: 1; transform: none; }
+  .job svg { inset: 0 calc(var(--u) * 20) 0 auto; margin: auto; width: calc(var(--u) * 30); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .job path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .6s var(--ease), opacity .1s; }
+  .tile[data-job='done'] path { stroke-dashoffset: 0; opacity: 1; }
+  @media (hover: hover) { .tile:hover svg { transform: translate(3px, -3px); } }
+</style>
+<script>import '../scripts/tiles';</script>

@@ -1,0 +1,56 @@
+---
+import { products } from '../data/site';
+// Each drawing answers to the pointer: cards fan out, pages turn, jobs tick themselves off.
+---
+<section class="section" id="products">
+  <div class="wrap">
+    <header data-reveal>
+      <h2><span class="line"><span>Our products</span></span></h2>
+      <p class="lede" data-rise style="--i:2">What we are building alongside client projects.</p>
+    </header>
+    <ul>
+      {products.map((p, i) => (
+        <li data-reveal data-glow class={p.color}>
+          <div class="card" data-rise style={`--i:${i}`}>
+            {i === 0 && <svg viewBox="0 0 320 240" class="cards">{[2, 1, 0].map((n) => <g style={`--n:${n}`}><rect x="82" y="72" width="156" height="98" rx="14" class:list={['solid', { hot: n === 0 }]} /><path d="M98 98h40M98 148h22M130 148h22M196 142h26v12h-26z" /></g>)}</svg>}
+            {i === 1 && <svg viewBox="0 0 320 240" class="book"><path d="M160 82c-22-18-60-20-96-14v106c36-6 74-4 96 14 22-18 60-20 96-14V68c-36-6-74-4-96 14z" class="solid" />{[0, 1, 2].map((n) => <path style={`--n:${n}`} class:list={['page', 'solid', { hot: n === 0 }]} d="M160 82c22-18 60-20 96-14v106c-36-6-74-4-96 14z" />)}<path d="M82 94c20-2 40 0 58 8M82 114c20-2 40 0 58 8M82 134c20-2 40 0 58 8" /></svg>}
+            {i === 2 && <svg viewBox="0 0 320 240" class="tasks"><rect x="76" y="46" width="168" height="152" rx="16" class="solid" />{[0, 1, 2].map((n) => <g style={`--n:${n}`}><rect x="96" y={68 + n * 40} width="26" height="26" rx="7" class="solid hot" /><path class="tick" pathLength="1" d={`M103 ${81 + n * 40}l5 5 8-9`} /><path d={`M138 ${81 + n * 40}h${[82, 58, 70][n]}`} /></g>)}</svg>}
+            <h3>{p.name}</h3><p class="mute">{p.note}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .section { padding-block: 0 clamp(24px, 4vw, 64px); }
+  header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px 40px; align-items: end; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(40px, 5vw, 72px); }
+  .card { position: relative; height: 100%; padding: clamp(20px, 2vw, 30px); border-radius: clamp(20px, 2vw, 30px); background: var(--wash); overflow: hidden; isolation: isolate; }
+  /* A soft light in the product's colour sits under the pointer. */
+  .card::before { content: ''; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 40%); width: 420px; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, var(--c), transparent); opacity: 0; transition: opacity .6s; }
+  h3 { font-size: clamp(1.375rem, 1.9vw, 1.875rem); }
+  svg { display: block; width: 100%; margin-block: clamp(8px, 2vw, 32px) clamp(20px, 3vw, 48px); overflow: visible; }
+  svg * { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  svg .solid { fill: var(--wash); transition: fill .5s; }
+  g, .page { transition: transform .9s var(--ease) calc(var(--n) * 50ms); transform-box: view-box; transform-origin: 160px 135px; }
+  .cards g { transform: translateY(calc(var(--n) * -14px)) scale(calc(1 - var(--n) * .07)); }
+  svg .tick { stroke: #000; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .4s var(--ease), opacity .1s; }
+  .page { transform: scaleX(calc(1 - var(--n) * .16)); }
+  @media (hover: hover) {
+    li:hover .card::before { opacity: .38; }
+    li:hover svg .hot { fill: var(--c); }
+    li:hover .tasks .hot { transition-delay: calc(var(--n) * 260ms); }
+    li:hover svg .tick { stroke-dashoffset: 0; opacity: 1; transition-delay: calc(var(--n) * 260ms + 120ms); }
+    li:hover .cards g { transform: rotate(calc((var(--n) - 1) * -13deg)) translate(calc((var(--n) - 1) * -26px), calc(var(--n) * -6px)); transform-origin: 160px 230px; }
+    li:hover .page { transform: scaleX(calc(1 - (var(--n) + 1) * .5)); }
+  }
+  @media (hover: none) { svg .hot { fill: var(--c); } svg .tick { stroke-dashoffset: 0; opacity: 1; } }
+  @media (max-width: 860px) { header, ul { grid-template-columns: minmax(0, 1fr); } }
+  /* One above the other, each card lies on its side: name left, drawing right. */
+  @media (max-width: 860px) {
+    .card { display: grid; grid-template: auto auto / minmax(0, 1fr) minmax(96px, 38%); align-content: center; column-gap: 12px; }
+    svg { grid-area: 1 / 2 / 3 / 3; margin: 0; align-self: center; }
+    h3 { align-self: end; }
+  }
+</style>

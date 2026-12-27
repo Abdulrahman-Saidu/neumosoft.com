@@ -1,0 +1,82 @@
+---
+import { contact, services } from '../data/site';
+// Each answer puts one tile of the logo in place; the script in scripts/tiles.ts listens to "filled".
+---
+<section class="section" id="contact" data-contact>
+  <div class="wrap">
+    <div class="intro" data-reveal>
+      <h2><span class="line"><span>Tell us</span></span> <span class="line" style="--i:1"><span>what you need.</span></span></h2>
+      <p class="lede" data-rise style="--i:3">Describe your project or the problem you want solved. We reply within one working day.</p>
+      <div class="mark" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i data-form-slot={i}></i>)}</div>
+      <ul>
+        <li><a class="link" href={contact.whatsapp} target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+        <li><a class="link" href={contact.tel}>{contact.phone}</a></li>
+        <li><a class="link" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+      </ul>
+    </div>
+    <form action={contact.form} method="POST">
+      <label>Name<input name="name" autocomplete="name" required data-ask="Please enter your name." /></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required data-ask="Please enter a valid email address, so we can reply." /></label>
+      <label class="full">Business or organisation <span class="mute">(optional)</span><input name="company" autocomplete="organization" /></label>
+      <fieldset class="full">
+        <legend>What is it about? <span class="mute">(optional)</span></legend>
+        {services.map((s) => <label class={s.color}><input type="radio" name="subject" value={s.name} /><i></i>{s.name}</label>)}
+        <label><input type="radio" name="subject" value="Not sure yet" /><i></i>Not sure yet</label>
+      </fieldset>
+      <label class="full">Message<textarea name="message" rows="5" required data-ask="Please tell us a little about what you need."></textarea></label>
+      <div class="full send">
+        <button class="btn" type="submit">Send message</button>
+        <p class="mute" role="status">We don’t share your details.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<style>
+  .section { padding-top: 0; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px clamp(40px, 7vw, 112px); }
+  .lede { margin-top: 20px; }
+  .mark { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, .9vw, 13px); width: clamp(112px, 17vw, 250px); aspect-ratio: 1; margin: clamp(40px, 6vw, 88px) 0 clamp(40px, 6vw, 88px) clamp(16px, 4vw, 64px); }
+  .intro li { padding-block: 6px; font-size: 1.125rem; font-weight: 550; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; align-content: start; }
+  .full { grid-column: 1 / -1; }
+  form > label, legend { font-weight: 600; } label span, legend span { font-weight: 400; }
+  form > label > :is(input, textarea) { display: block; width: 100%; min-height: 56px; margin-top: 8px; padding: 14px 16px; font-weight: 400; background: var(--paper); border: 1px solid var(--field); border-radius: var(--radius); transition: border-color .2s; }
+  textarea { resize: vertical; }
+  form > label > :is(input, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: -1px; border-radius: var(--radius); }
+  form :global(.error) { display: block; margin-top: 8px; font-weight: 600; font-size: 1rem; }
+  [aria-invalid='true'] { border: 2px solid var(--ink) !important; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 10px; }
+  fieldset label { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px 0 14px; border: 1px solid var(--field); border-radius: var(--radius); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  fieldset i { width: 12px; height: 12px; margin-right: 10px; border-radius: 3px; background: var(--c, var(--field)); transition: scale .4s var(--ease); }
+  fieldset label:has(:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  fieldset label:has(:checked) i { scale: 1.35; }
+  fieldset label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .send p { flex: 1; min-width: 14em; }
+  .btn:disabled { opacity: .5; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .mark { margin-block: 44px; width: 132px; } }
+  @media (max-width: 560px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  import { loadPart } from '../scripts/chrome';
+  const section = document.getElementById('contact')!;
+  const form = section.querySelector('form')!;
+  const ready = loadPart(section, () => import('../scripts/form'));
+
+  // Links in the services section choose the subject for you.
+  document.querySelectorAll<HTMLElement>('[data-topic]').forEach((a) => a.addEventListener('click', () => {
+    const choice = form.querySelector<HTMLInputElement>(`input[value="${a.dataset.topic}"]`)!;
+    choice.checked = true;
+    choice.dispatchEvent(new Event('input', { bubbles: true }));
+  }));
+
+  // Sent before the form's own code arrived: fetch that first. If it can't come, post the form the plain way.
+  form.addEventListener('submit', async (e) => {
+    if ('ready' in form.dataset) return;
+    e.preventDefault();
+    form.querySelector('[role=status]')!.textContent = 'Sending…';
+    try { await ready(); form.requestSubmit(); } catch { form.submit(); }
+  });
+</script>

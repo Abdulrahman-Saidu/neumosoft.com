@@ -1,0 +1,25 @@
+---
+// Two thoughts, the problem and what we do about it. Each phrase starts its own line on every screen.
+const parts = [
+  ['Orders on WhatsApp,', 'stock in a notebook,', 'sales in Excel.'],
+  ['We bring it all into one system,', 'so you always know where your business stands.'],
+];
+---
+<section class="statement" data-statement>
+  <div class="pin">
+    <div class="wrap">
+      <div class="mark" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i data-mark={i}></i>)}</div>
+      {parts.map((phrases) => <p>{phrases.map((text) => <span class="phrase">{text.split(' ').map((w) => <Fragment><span data-word>{w}</span>{' '}</Fragment>)}</span>)}</p>)}
+    </div>
+  </div>
+</section>
+<style>
+  :global(.js) .statement { height: 230svh; }
+  .pin { min-height: 100svh; display: grid; align-items: center; padding-block: 100px 60px; }
+  :global(.js) .pin { position: sticky; top: 0; }
+  .mark { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(7px, .8vw, 11px); width: clamp(84px, min(11vw, 18svh), 168px); aspect-ratio: 1; margin-bottom: clamp(28px, min(5vw, 7svh), 72px); }
+  p { position: relative; z-index: 6; font-size: clamp(1.625rem, min(4vw, 6.6svh), 3.7rem); font-weight: 600; line-height: 1.12; letter-spacing: -.036em; }
+  .phrase { display: block; text-wrap: balance; }
+  p + p { margin-top: .6em; }
+  :global(.js) [data-word] { opacity: .48; } /* the faintest that is still easy to read; same number in scripts/tiles.ts */
+</style>

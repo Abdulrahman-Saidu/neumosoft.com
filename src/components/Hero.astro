@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import { pause, play } from '../data/icons';
+// Three columns of tiles that never stop. Empty cells are places held for the four logo tiles.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const first = ['screen', 'team']; // the largest photos on the first screen, on computers and on phones
+type Cell = { img: string; alt: string } | { slot: number };
+const columns: Cell[][] = [
+  [{ img: 'monitor', alt: 'A Neumosoft developer at work behind a monitor' }, { slot: 0 }, { img: 'mug', alt: 'A Neumosoft mug' }, { img: 'stairs', alt: 'The stairway at the Neumosoft office building' }],
+  [{ slot: 3 }, { img: 'screen', alt: 'A Neumosoft engineer explaining code on a large screen' }, { slot: 2 }, { img: 'team', alt: 'Two colleagues solving a problem at one laptop' }],
+  [{ img: 'room', alt: 'The Neumosoft meeting room' }, { slot: 1 }, { img: 'shirt', alt: 'A Neumosoft shirt with the logo stitched on' }, { img: 'desk', alt: 'A laptop with code on a meeting table' }],
+];
+---
+<section class="hero now" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>{['We build', 'the software', 'your business', 'runs on.'].map((l, i) => <Fragment><span class="line" style={`--i:${i}`}><span>{l}</span></span>{' '}</Fragment>)}</h1>
+      <p class="lede" data-rise style="--i:4">Websites, mobile apps, business systems and AI agents for SMEs, companies and organisations.</p>
+      <div class="actions" data-rise style="--i:6"><a class="btn" href="/#contact">Send a message</a><a class="btn quiet" href="/#services">View our services</a></div>
+    </div>
+    <div class="mosaic" data-mosaic>
+      {columns.map((cells) => (
+        <div class="col">
+          {cells.map((c) => 'slot' in c ? <div class="cell slot" data-slot={c.slot}></div>
+            : <div class="cell"><Picture src={photos[`../assets/${c.img}.jpg`].default} formats={['avif']} fallbackFormat="webp" widths={[200, 320, 480, 648]} sizes="(max-width: 760px) 30vw, (max-width: 1100px) and (orientation: portrait) 30vw, 16vw" quality={46} loading="eager" fetchpriority={first.includes(c.img) ? 'high' : undefined} alt={c.alt} draggable="false" /></div>)}
+        </div>
+      ))}
+    </div>
+    <button class="motion" type="button" aria-label="Pause the moving photos" data-motion><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pause} /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d={play} /></svg></button>
+  </div>
+</section>
+<style>
+  .hero { overflow: clip; }
+  .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .96fr); gap: clamp(24px, 3vw, 56px); height: max(100svh, 520px); }
+  .copy { position: relative; z-index: 6; align-self: center; padding-top: 72px; }
+  h1 { font-size: clamp(2.5rem, min(5.9vw, 11.5svh), 6.5rem); }
+  .lede { margin-top: clamp(16px, 3.4svh, 30px); max-width: 25em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 3.8svh, 34px); }
+
+  .mosaic { --gap: clamp(8px, .95vw, 14px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); height: 100%; user-select: none; }
+  .col { position: relative; }
+  .cell { width: 100%; aspect-ratio: .76; margin-bottom: var(--gap); border-radius: clamp(12px, 1.5vw, 22px); overflow: hidden; background: var(--wash); }
+  :global(.js) .cell { position: absolute; inset: 0 0 auto; height: var(--ch); aspect-ratio: auto; margin: 0; will-change: transform; }
+  .slot { visibility: hidden; }
+  .motion { position: absolute; z-index: 6; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+  .motion svg { grid-area: 1 / 1; width: 20px; fill: currentColor; transition: opacity .2s; }
+  .motion:not([data-paused]) svg:last-child, .motion[data-paused] svg:first-child { opacity: 0; }
+  :global(html:not(.js)) .motion { display: none; }
+  @media (prefers-reduced-motion: reduce) { .motion { display: none; } } /* nothing moves by itself there */
+  .cell :global(img) { height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
+  @media (hover: hover) { .cell:hover :global(img) { scale: 1.07; } }
+
+  @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+    .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 28px; height: max(100svh, 640px); }
+    .copy { padding-top: clamp(92px, 12svh, 150px); }
+    h1 { font-size: clamp(2.25rem, min(12.4vw, 9svh), 6rem); }
+    .lede { margin-top: 18px; }
+    .actions { margin-top: 20px; gap: 8px; }
+    .mosaic { overflow: clip; }
+  }
+  @media (max-width: 560px) { .actions .btn { flex: 1 1 auto; min-width: max-content; padding-inline: 8px; } }
+  /* A phone on its side */
+  @media (min-width: 561px) and (max-height: 520px) and (orientation: landscape) {
+    .wrap { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, .8fr); height: 100svh; min-height: 340px; }
+    .copy { padding-top: 76px; } h1 { font-size: clamp(1.75rem, 10.5svh, 3rem); } .lede { margin-top: 10px; font-size: 1rem; } .actions { margin-top: 12px; }
+  }
+</style>

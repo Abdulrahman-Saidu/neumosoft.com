@@ -1,0 +1,105 @@
+/* Mona Sans, cut down to the letters, weights and widths this site uses. Licence in src/fonts. */
+@font-face { font-family: 'Neumosoft Sans'; src: url('../fonts/neumosoft-sans.woff2') format('woff2'); font-weight: 400 700; font-stretch: 100% 110%; font-display: swap; }
+/* Takes the same room as the font above, so nothing moves when that arrives. */
+@font-face { font-family: 'Neumosoft Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 103.6%; ascent-override: 105.2%; descent-override: 30.9%; line-gap-override: 0%; }
+
+@property --slat { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+:root {
+  --paper: #fff; --ink: #0a0a0a; --mute: #5f5f5f; --line: #dedede; --wash: #f4f4f4; --field: #8a8a8a; --tile: #dcdcdc;
+  /* The logo. Colour appears nowhere except on these four tiles and what they touch. */
+  --cyan: #37ecec; --blue: #18adff; --violet: #6348fc; --pink: #fb4ce7;
+  --gutter: max(20px, 4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --space: clamp(96px, 12vw, 184px);
+  --radius: 14px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --paper: #000; --ink: #f5f5f5; --mute: #a3a3a3; --line: #2b2b2b; --wash: #101010; --field: #757575; --tile: #2e2e2e;
+  color-scheme: dark;
+}
+.cyan { --c: var(--cyan); --on: #000; } .blue { --c: var(--blue); --on: #000; }
+.violet { --c: var(--violet); --on: #fff; } .pink { --c: var(--pink); --on: #000; }
+
+* { box-sizing: border-box; min-width: 0; }
+/* On very large screens everything grows together, instead of leaving a small page in the middle. */
+html { font-size: max(100%, .86vw); scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html.menu-open { overflow: hidden; }
+/* Lenis drives the page while it is running. */
+html.lenis { height: auto; } .lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); overflow-x: clip;
+  font: 400 1.0625rem/1.55 'Neumosoft Sans', 'Neumosoft Fallback', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-wrap: pretty;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 640; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 5.9vw, 6.5rem); line-height: .98; letter-spacing: -.045em; font-stretch: 110%; }
+h2 { font-size: clamp(2.125rem, 4.4vw, 4.25rem); line-height: 1.02; letter-spacing: -.04em; font-stretch: 108%; }
+h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.25; letter-spacing: -.018em; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; user-select: none; -webkit-user-select: none; }
+a, button { touch-action: manipulation; } /* taps answer at once, without waiting for a second one */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+[tabindex='-1']:focus-visible { outline: none; } /* headings that receive focus after a menu link */
+::selection { background: var(--ink); color: var(--paper); }
+
+.wrap { width: min(100% - 2 * var(--gutter), 85rem); margin-inline: auto; }
+.section { padding-block: var(--space); }
+.lede { color: var(--mute); font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.45; letter-spacing: -.008em; max-width: 32em; text-wrap: balance; }
+.mute { color: var(--mute); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* only for screen readers */
+.link { text-decoration: underline; text-decoration-color: var(--field); text-underline-offset: .25em; transition: text-decoration-color .2s; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3.125rem; padding: 0 1.375rem;
+  border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--paper);
+  font-weight: 600; white-space: nowrap; transition: background-color .25s, color .25s, transform .3s var(--ease);
+}
+.btn.quiet { background: none; color: var(--ink); border-color: var(--field); }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) {
+  .link:hover { text-decoration-color: currentColor; }
+  .btn:hover { background: var(--paper); color: var(--ink); }
+  .btn.quiet:hover { background: var(--ink); color: var(--paper); }
+}
+
+/* Scroll bar: a slim pill that thickens under the pointer and turns blue while held. Still the browser's
+   own, so dragging and clicking work as usual. Touch screens keep theirs, which hides itself. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { min-height: 64px; border: 4px solid transparent; border-radius: 7px; background: var(--field) content-box; }
+  ::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: var(--ink); }
+  ::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--blue); }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--field) var(--paper); } }
+}
+
+/* Lines that rise out of a mask, and blocks that lift in. Only hidden once the script is there to show them. */
+.line { display: block; overflow: clip; overflow-clip-margin: .08em; padding-bottom: .1em; margin-bottom: -.1em; }
+.line > span { display: block; }
+.js .line > span { transform: translateY(112%); transition: transform 1.1s var(--ease) calc(var(--i, 0) * 85ms); }
+.js .in .line > span { transform: none; }
+.js [data-rise] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease) calc(var(--i, 0) * 70ms), transform .9s var(--ease) calc(var(--i, 0) * 70ms); }
+.js .in [data-rise], .js .in[data-rise] { opacity: 1; transform: none; }
+
+/* The first screen plays without waiting for any script. */
+.js .now .line > span { transform: none; animation: rise 1.1s var(--ease) calc(var(--i, 0) * 85ms) both; }
+.js .now [data-rise] { opacity: 1; transform: none; animation: lift .9s var(--ease) calc(var(--i, 0) * 70ms) both; }
+@keyframes rise { from { transform: translateY(112%); } }
+@keyframes lift { from { opacity: 0; transform: translateY(28px); } }
+
+/* Theme switch: the studio's blinds open or close over the page. */
+html.blinds::view-transition-old(root) { animation: none; }
+html.blinds::view-transition-new(root) {
+  animation: blinds .8s cubic-bezier(.6, 0, .2, 1) both;
+  mask-image: repeating-linear-gradient(to bottom, #000 0 var(--slat), transparent var(--slat) 12.5vh);
+}
+@keyframes blinds { from { --slat: 0vh; } to { --slat: 12.5vh; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
+}

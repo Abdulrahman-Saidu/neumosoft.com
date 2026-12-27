@@ -1,0 +1,32 @@
+---
+// Tells search engines who the company is, where it is and what it offers. Same facts as on the page.
+import { contact, services, site, team } from '../data/site';
+const url = Astro.site!.href;
+const company = { '@id': `${url}#company` };
+const nigeria = { '@type': 'Country', name: 'Nigeria' };
+const phone = contact.phone.replaceAll(' ', '');
+const [floor, street] = contact.address;
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${url}#website`, url, name: 'Neumosoft', publisher: company, inLanguage: 'en' },
+    {
+      '@type': 'WebPage', '@id': `${url}#webpage`, url, name: site.title, description: site.description, inLanguage: 'en',
+      isPartOf: { '@id': `${url}#website` }, about: company, primaryImageOfPage: new URL('/img/og.jpg', url).href,
+    },
+    {
+      '@type': 'ProfessionalService', '@id': `${url}#company`, name: 'Neumosoft', url, description: site.description,
+      logo: new URL('/icon-512.png', url).href, image: new URL('/img/og.jpg', url).href,
+      email: contact.email, telephone: phone, foundingDate: '2025-07',
+      address: { '@type': 'PostalAddress', streetAddress: `${floor}, ${street.split(',')[0]}`, addressLocality: 'Kaduna', addressRegion: 'Kaduna State', addressCountry: 'NG' },
+      hasMap: contact.map, areaServed: nigeria,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: phone, email: contact.email, areaServed: 'NG', availableLanguage: 'en' },
+      founder: team.filter((t) => t.role.includes('Co-Founder')).map((t) => ({ '@type': 'Person', name: t.name, jobTitle: t.role })),
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
+      sameAs: [contact.linkedin, contact.instagram],
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, serviceType: s.search, description: s.line, provider: company, areaServed: nigeria } })) },
+    },
+  ],
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
