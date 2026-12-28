@@ -1,6 +1,8 @@
 ---
 import { contact, services } from '../data/site';
-// Each answer puts one tile of the logo in place; the script in scripts/tiles.ts listens to "filled".
+// Each answer puts one tile of the logo in place, and a sent message turns them into a tick;
+// the script in scripts/tiles.ts listens to "filled".
+const topics = [...services.map(({ id, name, color }) => ({ id, name, color })), { id: 'not-sure', name: 'Not sure yet', color: '' }];
 ---
 <section class="section" id="contact" data-contact>
   <div class="wrap">
@@ -14,21 +16,42 @@ import { contact, services } from '../data/site';
         <li><a class="link" href={`mailto:${contact.email}`}>{contact.email}</a></li>
       </ul>
     </div>
-    <form action={contact.form} method="POST">
-      <label>Name<input name="name" autocomplete="name" required data-ask="Please enter your name." /></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required data-ask="Please enter a valid email address, so we can reply." /></label>
-      <label class="full">Business or organisation <span class="mute">(optional)</span><input name="company" autocomplete="organization" /></label>
-      <fieldset class="full">
-        <legend>What is it about? <span class="mute">(optional)</span></legend>
-        {services.map((s) => <label class={s.color}><input type="radio" name="subject" value={s.name} /><i></i>{s.name}</label>)}
-        <label><input type="radio" name="subject" value="Not sure yet" /><i></i>Not sure yet</label>
-      </fieldset>
-      <label class="full">Message<textarea name="message" rows="5" required data-ask="Please tell us a little about what you need."></textarea></label>
-      <div class="full send">
-        <button class="btn" type="submit">Send message</button>
-        <p class="mute" role="status">We don’t share your details.</p>
+    <div class="talk">
+      <form id="contact-form" action={contact.form} method="POST">
+        <input type="hidden" id="contact-mail-subject" name="_subject" value="New message from the Neumosoft website" />
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" autocomplete="name" required data-ask="Please enter your name." />
+        </div>
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required data-ask="Please enter a valid email address, so we can reply." />
+        </div>
+        <div class="field full">
+          <label for="contact-company">Business or organisation <span class="mute">(optional)</span></label>
+          <input id="contact-company" name="company" autocomplete="organization" />
+        </div>
+        <fieldset class="full" id="contact-service">
+          <legend>What is it about? <span class="mute">(optional)</span></legend>
+          {topics.map((t) => <label class={t.color} for={`contact-service-${t.id}`}><input type="radio" id={`contact-service-${t.id}`} name="service" value={t.name} /><i></i>{t.name}</label>)}
+        </fieldset>
+        <div class="field full">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required data-ask="Please tell us a little about what you need."></textarea>
+        </div>
+        <div class="full send">
+          <button class="btn" id="contact-send" type="submit"><span class="wait" aria-hidden="true"><i class="cyan"></i><i class="blue"></i><i class="violet"></i><i class="pink"></i></span><span data-send>Send message</span></button>
+          <p class="mute" id="contact-status" role="status">We don’t share your details.</p>
+        </div>
+      </form>
+      {/* Takes the form's place once the message is sent. The four tiles land on "tick" and draw it. */}
+      <div class="sent" id="contact-sent" data-sent>
+        <div class="tick" data-tick aria-hidden="true"></div>
+        <h3 id="contact-sent-title" tabindex="-1" aria-describedby="contact-sent-text"><span class="line" style="--i:10"><span>Thank you<span data-comma>,</span></span></span> <span class="line" style="--i:11"><span data-sent-name></span></span></h3>
+        <p class="lede" id="contact-sent-text" data-rise style="--i:15">Your message has been sent. We’ll reply to <b data-sent-email></b> within one working day.</p>
+        <p data-rise style="--i:18"><button class="btn quiet" id="contact-again" type="button" data-again>Send another message</button></p>
       </div>
-    </form>
+    </div>
   </div>
 </section>
 <style>
@@ -39,10 +62,11 @@ import { contact, services } from '../data/site';
   .intro li { padding-block: 6px; font-size: 1.125rem; font-weight: 550; }
   form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; align-content: start; }
   .full { grid-column: 1 / -1; }
-  form > label, legend { font-weight: 600; } label span, legend span { font-weight: 400; }
-  form > label > :is(input, textarea) { display: block; width: 100%; min-height: 56px; margin-top: 8px; padding: 14px 16px; font-weight: 400; background: var(--paper); border: 1px solid var(--field); border-radius: var(--radius); transition: border-color .2s; }
+  .field label, legend { font-weight: 600; } label span, legend span { font-weight: 400; }
+  .field label { display: block; }
+  .field > :is(input, textarea) { display: block; width: 100%; min-height: 56px; margin-top: 8px; padding: 14px 16px; font-weight: 400; background: var(--paper); border: 1px solid var(--field); border-radius: var(--radius); transition: border-color .2s; }
   textarea { resize: vertical; }
-  form > label > :is(input, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: -1px; border-radius: var(--radius); }
+  .field > :is(input, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: -1px; border-radius: var(--radius); }
   form :global(.error) { display: block; margin-top: 8px; font-weight: 600; font-size: 1rem; }
   [aria-invalid='true'] { border: 2px solid var(--ink) !important; }
   fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -55,7 +79,30 @@ import { contact, services } from '../data/site';
   fieldset label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
   .send p { flex: 1; min-width: 14em; }
-  .btn:disabled { opacity: .5; }
+  .send .bad { color: var(--ink); font-weight: 600; }
+  /* While it sends, the logo blinks in the button, tile by tile. */
+  .wait { display: none; grid-template-columns: 1fr 1fr; gap: 3px; width: 19px; }
+  .wait i { aspect-ratio: 1; border-radius: 2px; background: var(--c); animation: blink .9s infinite; }
+  .wait .blue { animation-delay: .12s; } .wait .pink { animation-delay: .24s; } .wait .violet { animation-delay: .36s; }
+  @keyframes blink { 0%, 55%, 100% { opacity: .25; scale: .8; } 20% { opacity: 1; scale: 1; } }
+  [aria-busy='true'] .wait { display: grid; } [aria-busy='true'] .btn { cursor: progress; }
+
+  /* The form and the thank-you share one place, so nothing on the page moves when they change over. */
+  .talk { display: grid; }
+  .talk > * { grid-area: 1 / 1; transition: opacity .35s, translate .6s var(--ease), visibility 0s .35s; }
+  .talk:not(.done) .sent, .done form { opacity: 0; visibility: hidden; }
+  .done form { translate: 0 -16px; }
+  .talk:not(.done) form, .done .sent { transition: opacity .35s, translate .6s var(--ease), visibility 0s; }
+  .sent { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 4vw, 64px); border-radius: clamp(20px, 2.4vw, 36px); background: var(--wash); overflow: hidden; isolation: isolate; }
+  /* The tiles light the panel around them as they land. */
+  .sent::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: 0; background: radial-gradient(60% 50% at 0% 40%, var(--cyan), transparent), radial-gradient(55% 50% at 45% 0%, var(--pink), transparent), radial-gradient(60% 60% at 20% 75%, var(--blue), transparent); }
+  .done .sent::before { opacity: .16; transition: opacity 1.4s .9s; }
+  .tick { width: clamp(150px, 15vw, 230px); aspect-ratio: 1.261; margin-bottom: clamp(28px, 3vw, 48px); }
+  .sent h3 { font-size: clamp(2rem, 3.5vw, 3.375rem); line-height: 1.05; letter-spacing: -.04em; font-stretch: 108%; max-width: 100%; }
+  .sent .line { overflow-wrap: anywhere; }
+  .sent .lede { margin: 16px 0 28px; } .sent .lede b { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .mark i { border-radius: 9%; outline: 1.5px dashed transparent; outline-offset: -1.5px; transition: outline-color .6s .5s; }
+  .wrap:has(.done) .mark i { outline-color: var(--field); }
   @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .mark { margin-block: 44px; width: 132px; } }
   @media (max-width: 560px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -76,7 +123,7 @@ import { contact, services } from '../data/site';
   form.addEventListener('submit', async (e) => {
     if ('ready' in form.dataset) return;
     e.preventDefault();
-    form.querySelector('[role=status]')!.textContent = 'Sending…';
-    try { await ready(); form.requestSubmit(); } catch { form.submit(); }
+    form.setAttribute('aria-busy', 'true');
+    try { await ready(); form.removeAttribute('aria-busy'); form.requestSubmit(); } catch { form.submit(); }
   });
 </script>

@@ -25,7 +25,7 @@ let vw = 0, vh = 0, u = 1, sx = 0, sy = 0; // u, sx, sy: size and place of the b
 let boardW = 640, compact = false; // the board is 520 high; on phones it is narrower and laid out differently
 let grid: Box, colW = 0, cellH = 0, gap = 0;
 let at = { statement: 0, services: 0, servicesEnd: 0, process: 0, processEnd: 0, opening: 0, contact: 0, step: 1 };
-let marks: Box[], stepSlots: Box[], formSlots: Box[];
+let marks: Box[], stepSlots: Box[], formSlots: Box[], tickBox: Box;
 
 const pageBox = (el: Element): Box => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
 const slots = (name: string) => $$(`[data-${name}]`).map(pageBox);
@@ -45,7 +45,7 @@ function layout() {
   // Slots inside a pinned block are measured against the block, then placed where it pins.
   const pin = $('.pin', statement), offset = top(statement) - top(pin);
   marks = slots('mark').map((b) => ({ ...b, y: b.y + offset }));
-  stepSlots = slots('step-slot'); formSlots = slots('form-slot');
+  stepSlots = slots('step-slot'); formSlots = slots('form-slot'); tickBox = pageBox($('[data-tick]'));
 
   const p = panel.getBoundingClientRect(), sp = servicesPin.getBoundingClientRect();
   const foot = hints[0].offsetHeight ? 44 : 0; // room for the hint
@@ -97,9 +97,21 @@ const inForm = (i: number, scroll: number): Rect => {
   const b = bySlot(formSlots[i], scroll), k = placed[i].x, [dx, dy, rot] = LOOSE[i];
   return { ...b, x: b.x + dx * b.w * (1 - k), y: b.y + dy * b.w * (1 - k), rot: rot * (1 - k), c: clamp(k) };
 };
+/* Sent: the tiles come together, then fly to the thank-you and stand on their corners as a tick. */
+const flown = [0, 1, 2, 3].map(() => new Spring(0, 58, 11));
+const TICK = [[0, 1], [1, 2], [2, 1], [3, 0]]; // steps across and down, along the tick
+const inTick = (i: number, scroll: number): Rect => {
+  const s = tickBox.w / 3.727, d = s * 0.771, land = 1 + Math.max(0, flown[i].x - 1) * 1.6, w = s * land;
+  return rect(tickBox.x + s * 0.707 + TICK[i][0] * d - w / 2, tickBox.y - scroll + s * 0.707 + TICK[i][1] * d - w / 2, w, w, s * 0.09, 1, 225);
+};
+let flights: number[] = [];
 addEventListener('filled', (e) => {
   const { parts, sent } = (e as CustomEvent<{ parts: boolean[]; sent: boolean }>).detail;
-  placed.forEach((s, i) => { s.to = sent || parts[i] ? 1 : 0; if (sent) setTimeout(() => { s.v = 6; }, i * 110); });
+  placed.forEach((s, i) => { s.to = sent || parts[i] ? 1 : 0; if (sent) s.v = 6; });
+  flights.forEach(clearTimeout);
+  flights = sent ? flown.map((s, i) => window.setTimeout(() => { s.to = 1; }, reduced ? 0 : 320 + i * 95)) : [];
+  if (sent) tickBox = pageBox($('[data-tick]')); // the name and address just written there can move it
+  else flown.forEach((s) => { s.to = 0; });
 });
 
 /* Pointer */
@@ -205,7 +217,7 @@ function render(now: number) {
   }
 
   /* Springs */
-  placed.forEach((s) => s.step(dt));
+  placed.forEach((s) => s.step(dt)); flown.forEach((s) => s.step(dt));
   if (scenes) arrived.step(dt);
 
   /* Tiles */
@@ -219,7 +231,7 @@ function render(now: number) {
   tiles.forEach((t, i) => {
     const late = i * 0.07, own = (v: number) => ease(clamp((v - late) / (1 - 0.21)));
     let r: Rect;
-    if (atForm) r = inForm(i, scroll);
+    if (atForm) r = blend(inForm(i, scroll), inTick(i, scroll), flown[i].x);
     else {
       r = heroAt[i];
       if (toLogo > 0) r = blend(r, bySlot({ ...marks[i], y: marks[i].y - markTop + pinAt }, scroll), own(toLogo), SPIN[i] * 2);
