@@ -18,8 +18,8 @@ export const contact = {
   mapEmbed: `https://www.google.com/maps?q=${place}&z=17&hl=en&output=embed`,
   linkedin: 'https://www.linkedin.com/in/neumosoft-technologies-275474374',
   instagram: 'https://www.instagram.com/neumo.soft',
-  // Same Formspree form the previous site used.
-  form: 'https://formspree.io/f/mvzjykzr',
+  // Messages arrive at the email set for this form in Formspree.
+  form: 'https://formspree.io/f/xoewrjqe',
 };
 
 // Everything lives on one page; these are its sections.
